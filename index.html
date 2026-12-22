@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Word Pals｜英文單字花園與香港中學文憑試溫習</title>
-<meta name="description" content="以中英雙語字卡學習英文、香港中四生物及數學。">
+<meta name="description" content="以中英雙語字卡學習英文、小六詞彙、香港中四生物及數學。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -20,6 +20,7 @@
 
 <nav>
   <button data-view="home" class="active">🏡 英文單字花園</button>
+  <button data-view="primary6">小六詞彙</button>
   <button data-view="dse">中四生物</button>
   <button data-view="maths">中四數學</button>
   <button data-view="study">🃏 學習字卡</button>
@@ -46,6 +47,77 @@
     </div>
     <h2 class="section-title">選一座單字花園 🌼</h2>
     <div id="deckList" class="deck-grid"></div>
+  </section>
+
+  <section id="primary6" class="view" aria-labelledby="p6Title">
+    <div class="dse-intro">
+      <p class="eyebrow">香港 · 小六英語</p>
+      <h2 id="p6Title">小六英文詞彙進階</h2>
+      <p>已有約 1,500 個基礎詞彙？挑戰 15 組、共 1,500 個進階單字，建議每週完成一組。每組兩項測驗均達 90% 即合格，毋須等到下週便可解鎖下一組。</p>
+      <p>初學單字後，第 1、3、10 天回來複習。合格紀錄可讓家長查看，作為安排獎勵的參考。</p>
+    </div>
+    <form id="p6ProfileForm" class="toolbar">
+      <label for="p6Name">學習暱稱</label>
+      <input id="p6Name" maxlength="24" autocomplete="off" required placeholder="例如：小熊">
+      <button type="submit">開始／找回紀錄</button>
+    </form>
+    <p class="muted">請勿輸入真實姓名。暱稱與成績只儲存在此瀏覽器；同一裝置上的其他人也能查看或刪除，清除網站資料後便會遺失。</p>
+    <p id="p6Error" role="alert"></p>
+    <div id="p6Dashboard" hidden>
+      <div class="toolbar">
+        <label for="p6Profiles">學習者</label>
+        <select id="p6Profiles"></select>
+        <button id="p6Delete" type="button" class="secondary">刪除此學習者</button>
+      </div>
+      <p id="p6Progress" role="status"></p>
+      <div class="toolbar">
+        <label for="p6Pack">單字組</label>
+        <select id="p6Pack"></select>
+        <button id="p6Review" type="button" class="secondary"></button>
+      </div>
+      <p id="p6PackStatus"></p>
+      <p class="muted">每組有 200 題詞義及用法題、100 題看定義拼字題。每答一題便儲存，可以分幾次完成。</p>
+      <div class="toolbar">
+        <button id="p6Study" type="button">學習字卡</button>
+        <button id="p6Forward" type="button" class="secondary"></button>
+        <button id="p6Reverse" type="button" class="secondary"></button>
+      </div>
+      <article id="p6Activity" class="p6-activity" hidden>
+        <h3 id="p6ActivityTitle" tabindex="-1"></h3>
+        <p id="p6ActivityProgress" class="muted"></p>
+        <div id="p6Prompt" lang="en"></div>
+        <div id="p6Answer" lang="en" hidden></div>
+        <form id="p6Quiz" hidden>
+          <div id="p6Choices"></div>
+          <div id="p6Writing" class="toolbar">
+            <label for="p6Typed" id="p6TypedLabel">英文單字</label>
+            <input id="p6Typed" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </div>
+          <button type="submit">確認答案</button>
+        </form>
+        <p id="p6Feedback" role="status"></p>
+        <div class="toolbar">
+          <button id="p6Previous" type="button" class="secondary" hidden>上一張</button>
+          <button id="p6Reveal" type="button" aria-controls="p6Answer" hidden>翻開字卡</button>
+          <button id="p6Next" type="button" hidden>下一張</button>
+          <button id="p6Close" type="button" class="secondary">返回單字組</button>
+        </div>
+      </article>
+      <details id="p6Records">
+        <summary>查看成績與合格紀錄</summary>
+        <p class="muted">進度與合格紀錄以此瀏覽器內的成績為準；不是正式證書，也不會自動解鎖其他遊戲。</p>
+        <p id="p6NoScores">尚未完成測驗。</p>
+        <div class="table-scroll" id="p6ScoreTable" hidden>
+          <table class="past-paper-map">
+            <caption>單字組最高成績</caption>
+            <thead><tr><th scope="col">單字組</th><th scope="col">詞義及用法</th><th scope="col">看定義拼字</th><th scope="col">結果</th></tr></thead>
+            <tbody id="p6Scores"></tbody>
+          </table>
+        </div>
+        <h3>最近 30 次測驗</h3>
+        <ul id="p6Attempts"></ul>
+      </details>
+    </div>
   </section>
 
   <section id="dse" class="view" aria-labelledby="dseTitle">
@@ -224,7 +296,7 @@
     <div id="customList"></div>
     <details id="analyticsSettings" class="hidden">
       <summary>家長隱私設定</summary>
-      <p>選擇使用 Google Analytics 後，它會透過 Cookie 及瀏覽器／裝置資訊統計瀏覽次數。Word Pals 不會向 Google 傳送單字、測驗答案或學習進度。你可以隨時在此關閉分析功能。</p>
+      <p>選擇使用 Google Analytics 後，它會透過 Cookie 及瀏覽器／裝置資訊統計瀏覽次數。Word Pals 不會向 Google 傳送學習暱稱、單字、測驗答案或學習進度。你可以隨時在此關閉分析功能。</p>
       <p><a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">Google 如何使用這些資訊</a></p>
       <button id="analyticsToggle" type="button" class="secondary">允許 Google Analytics</button>
       <p id="analyticsStatus" role="status">分析功能已關閉。</p>
@@ -241,6 +313,13 @@
 <script src="maths-questions.js"></script>
 <script src="maths-notation.js"></script>
 <script src="maths.js"></script>
+<script src="primary6-words-1.js" defer></script>
+<script src="primary6-words-2.js" defer></script>
+<script src="primary6-words-3.js" defer></script>
+<script src="primary6-words-4.js" defer></script>
+<script src="primary6-words-5.js" defer></script>
+<script src="primary6-model.js" defer></script>
+<script src="primary6.js" defer></script>
 <script src="analytics.js" data-measurement-id="G-SSWR1NJBX1" defer></script>
 </body>
 </html>

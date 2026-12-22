@@ -4,6 +4,7 @@
 
 Word Pals 現已提供繁體中文介面，並以中英雙語呈現預設學習內容：
 - **英文單字花園**：保留英文目標詞、解釋及例句，並附上繁體中文詞語、解釋和例句。
+- **小六詞彙**：15 組共 1,500 個英文單字，附英文定義、繁體中文詞義及英文例句。以暱稱分開記錄成績，並在初學後第 1、3、10 天複習。
 - **中四生物**：保留英文生物詞彙和定義，並提供繁體中文術語及解釋。
 - **中四數學**：保留英文 HKDSE 類型題目、答案及解題步驟，並附繁體中文翻譯；數學式維持原樣。
 
@@ -20,6 +21,13 @@ A flash card app with a first-words garden for early readers and a separate Hong
 
 No login, external images, or build tools needed. Analytics is off by default.
 
+## Primary 6 vocabulary builder
+Choose **小六詞彙** and enter a nickname, not a real name. The 15 packs of 100 original cards are intended to extend an existing English vocabulary of roughly 1,500 words. One pack a week is a suggested pace, not a time lock or a guarantee of total vocabulary size.
+
+Each pack tests English meanings and sentence usage in one quiz (200 questions), and spelling from English definitions in the other (100 questions). Both best scores must reach 90% to pass and unlock the next pack immediately. The app saves each answer so learners can pause and resume. **查看成績與合格紀錄** shows the best scores and the latest 30 completed attempts. Passes are suitable for informal rewards, not tamper-proof verification or automatic game access.
+
+Revealing a study card or answering a quiz question starts that word's day 1, 3 and 10 reviews, based on the device's calendar. Missed reviews remain due and are combined into one review on the next visit, with future reviews still scheduled. Each nickname's progress is stored only in that browser, without an account or syncing; anyone using the same browser can see or delete it. Clearing site data removes those records, and the general flashcard backup does not include them.
+
 ## Form 4 HKDSE Biology
 Choose **Form 4 Biology**, select a chapter, then choose **Study** for spaced-repetition flash cards or **Quiz** for multiple choice or typed answers. Biology progress is tracked separately from Word Garden card progress.
 
@@ -35,7 +43,7 @@ Questions use native MathML for exam-style notation, with no external renderer. 
 The **Official HKDSE Maths past papers** section links to HKEAA publication listings for Mathematics (Compulsory Part) from 2016 through 2025, and to the Hong Kong Public Libraries collection for selected papers. Its Paper 1 topic map lists Section B quadratic graphs/transformation question numbers based on [Dsetopia's independent topic index](https://dsetopia.com/maths-cp/paper-1/past-papers). These are related to, but not a complete mapping of, this chapter's discriminant and roots/coefficient topics. The app does not reproduce or host official exam papers.
 
 ## Publish on GitHub Pages
-1. Upload `index.html`, `style.css`, `app.js`, `words.js`, `biology.js`, `biology-zh.js`, `maths-questions.js`, `maths-notation.js`, `maths.js`, and `analytics.js` to the repository root.
+1. Upload `index.html`, `style.css`, and the JavaScript files in the repository root (including `primary6-*.js` and `analytics.js`). No build step is needed.
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
 3. Open `https://<your-username>.github.io/flashcardapp/` after Pages finishes deploying.
 
