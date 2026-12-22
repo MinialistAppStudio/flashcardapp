@@ -23,6 +23,8 @@ The 120 original HKDSE-style cards are not official past-paper questions. Choose
 
 Questions use native MathML for exam-style notation, with no external renderer. In `maths-questions.js`, use `$...$` for inline maths and `[[...]]` for a centred equation. Use braces to group a whole numerator, denominator or radicand without showing brackets, e.g. `{2 ± √6}/2`.
 
+The **Official HKDSE Maths past papers** section links to HKEAA publication listings for Mathematics (Compulsory Part) from 2016 through 2025, and to the Hong Kong Public Libraries collection for selected papers. The app does not reproduce or host official exam papers.
+
 ## Publish on GitHub Pages
 1. Upload `index.html`, `style.css`, `app.js`, `words.js`, `biology.js`, `maths-questions.js`, `maths-notation.js`, `maths.js`, and `analytics.js` to the repository root.
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
