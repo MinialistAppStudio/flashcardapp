@@ -1,6 +1,6 @@
 # 🌈 Word Pals
 
-A cheerful first-words flash card app for kindergarten and early readers.
+A flash card app with a first-words garden for early readers and a separate Hong Kong Form 4 Biology revision area.
 
 ## What little learners can do
 - Meet four friendly animal pals and explore 48 picture-supported first words.
@@ -11,13 +11,20 @@ A cheerful first-words flash card app for kindergarten and early readers.
 
 No login, external images, or build tools needed. Analytics is off by default.
 
+## Form 4 HKDSE Biology
+Choose **Form 4 HKDSE**, select a chapter, then choose **Study** for spaced-repetition flash cards or **Quiz** for multiple choice or typed answers. Biology progress is tracked separately from Word Garden card progress.
+
+The set has 377 English vocabulary cards across 13 chapters, with original definitions. The [EDB Biology Curriculum and Assessment Guide](https://www.edb.gov.hk/attachment/en/curriculum-development/kla/science-edu/Bio_C_and_A_Guide_updated_e_20151126.pdf) covers Forms 4–6; the chapter selection also draws on [St. Francis Xavier's College's Form 4 teaching plan](https://www.sfxc.edu.hk/docs/courseoutline/BIO_F4.pdf). Schools may teach topics in different years or sequences. This is a Form 4 revision resource, not the full HKDSE syllabus.
+
 ## Publish on GitHub Pages
-1. Upload `index.html`, `style.css`, `app.js`, `words.js`, and `analytics.js` to the repository root.
+1. Upload `index.html`, `style.css`, `app.js`, `words.js`, `biology.js`, and `analytics.js` to the repository root.
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
 3. Open `https://<your-username>.github.io/flashcardapp/` after Pages finishes deploying.
 
 ## Add or change the picture words
 Edit `words.js`. Each word is `[word, kind, child-friendly clue, example sentence, picture emoji]`. Deck characters are set in `DECK_CHARACTERS`.
+
+Biology chapters are in `biology.js`, with a `[term, definition]` pair for each card.
 
 ## Optional Google Analytics 4
 Leave `data-measurement-id` blank in `index.html` to keep Google Analytics disabled. A numeric property or stream ID is not a web Measurement ID. Find the `G-...` ID under **Admin → Data streams → your Web stream** in Google Analytics.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Word Pals – Little Learners Flash Cards</title>
-<meta name="description" content="A cheerful first-words flash card app with friendly animal characters, read-aloud words and simple games.">
+<title>Word Pals – First Words and HKDSE Biology</title>
+<meta name="description" content="Practise first words with friendly animal characters or revise Hong Kong Form 4 Biology with chapter flash cards and quizzes.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -20,6 +20,7 @@
 
 <nav>
   <button data-view="home" class="active">🏡 Word Garden</button>
+  <button data-view="dse">Form 4 HKDSE</button>
   <button data-view="study">🃏 Play & learn</button>
   <button data-view="quiz">🎈 Word game</button>
   <button data-view="manage">🖍️ My words</button>
@@ -46,10 +47,25 @@
     <div id="deckList" class="deck-grid"></div>
   </section>
 
+  <section id="dse" class="view" aria-labelledby="dseTitle">
+    <div class="dse-intro">
+      <p class="eyebrow">Hong Kong &middot; Secondary 4</p>
+      <h2 id="dseTitle">HKDSE Biology</h2>
+      <p id="dseCount"></p>
+      <p>Choose a chapter to revise key terms or try a quiz. Chapter order and Form 4 coverage may vary by school.</p>
+    </div>
+    <div id="dseDeckList" class="deck-grid chapter-grid"></div>
+    <p class="muted">Curriculum references:
+      <a href="https://www.edb.gov.hk/attachment/en/curriculum-development/kla/science-edu/Bio_C_and_A_Guide_updated_e_20151126.pdf">EDB Biology Curriculum and Assessment Guide</a>
+      and an <a href="https://www.sfxc.edu.hk/docs/courseoutline/BIO_F4.pdf">example Form 4 teaching plan</a>.
+    </p>
+  </section>
+
   <!-- STUDY -->
   <section id="study" class="view">
+    <h2 class="dse-context hidden">Form 4 Biology flash cards</h2>
     <div class="toolbar">
-      <select id="studyDeck"></select>
+      <select id="studyDeck" aria-label="Study deck or chapter"></select>
       <label><input type="checkbox" id="dueOnly" checked> Words to practise</label>
       <label><input type="checkbox" id="reverse"> Show the clue first</label>
     </div>
@@ -80,8 +96,9 @@
 
   <!-- QUIZ -->
   <section id="quiz" class="view">
+    <h2 class="dse-context hidden">Form 4 Biology quiz</h2>
     <div class="toolbar">
-      <select id="quizDeck"></select>
+      <select id="quizDeck" aria-label="Quiz deck or chapter"></select>
       <select id="quizType" aria-label="Choose a word game">
         <option value="mc">Pick the word</option>
         <option value="type">Type the word</option>
@@ -135,9 +152,10 @@
   </section>
 </main>
 
-<footer>Made with ❤️ for little learners · Your stars stay on this device</footer>
+<footer>Made with ❤️ for learners · Your progress stays on this device</footer>
 <div id="toast"></div>
 <script src="words.js"></script>
+<script src="biology.js"></script>
 <script src="app.js"></script>
 <script src="analytics.js" data-measurement-id="G-Y6RFEWQ360" defer></script>
 </body>

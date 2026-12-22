@@ -10,6 +10,7 @@
   const today = () => new Date().toDateString();
 
   let state = load();
+  let dseMode = false;
   function load() {
     try { return Object.assign({ progress: {}, custom: {}, xp: 0, streak: 0, lastDay: null, dark: false }, JSON.parse(localStorage.getItem(KEY))); }
     catch { return { progress: {}, custom: {}, xp: 0, streak: 0, lastDay: null, dark: false }; }
@@ -26,6 +27,11 @@
     return decks;
   }
   function cardsOf(deck) {
+    if (dseMode) {
+      return (BIOLOGY_CHAPTERS[deck] || []).map(([word, def]) => ({
+        id: `hkdse-biology::${deck}::${word}`, word, def
+      }));
+    }
     return (allDecks()[deck] || []).map(([word, pos, def, ex, picture]) => ({
       id: deck + "::" + word, deck, word, pos, def, ex, picture: picture || DECK_CHARACTERS[deck] || "🌟"
     }));
@@ -52,49 +58,65 @@
 
   // ---------- Navigation ----------
   function show(view) {
+    if (view === "home" || view === "dse") {
+      const nextMode = view === "dse";
+      if (nextMode !== dseMode) clearQuiz();
+      dseMode = nextMode;
+    }
     $$(".view").forEach((v) => v.classList.toggle("active", v.id === view));
     $$("nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
-    if (view === "home") renderHome();
+    $$(".dse-context").forEach((heading) => heading.classList.toggle("hidden", !dseMode));
+    $('nav [data-view="study"]').textContent = dseMode ? "Biology study" : "🃏 Play & learn";
+    $('nav [data-view="quiz"]').textContent = dseMode ? "Biology quiz" : "🎈 Word game";
+    $("#startQuiz").textContent = dseMode ? "Start quiz" : "Let's play! 🎉";
+    if (view === "home" || view === "dse") renderHome();
     if (view === "manage") renderManage();
     if (view === "study") startStudy();
   }
   $$("nav button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
 
   function fillDeckSelects() {
-    const names = Object.keys(allDecks());
+    const customAndStarterNames = Object.keys(allDecks());
+    const names = dseMode ? Object.keys(BIOLOGY_CHAPTERS) : customAndStarterNames;
     for (const sel of [$("#studyDeck"), $("#quizDeck")]) {
       const cur = sel.value;
       sel.innerHTML = names.map((n) => `<option>${esc(n)}</option>`).join("");
       if (names.includes(cur)) sel.value = cur;
     }
-    $("#deckNames").innerHTML = names.map((n) => `<option value="${esc(n)}">`).join("");
+    $("#deckNames").innerHTML = customAndStarterNames.map((n) => `<option value="${esc(n)}">`).join("");
   }
 
   // ---------- Home ----------
   function renderHome() {
     fillDeckSelects();
-    const decks = allDecks();
-    $("#deckList").innerHTML = Object.keys(decks).map((name) => {
+    const decks = dseMode ? BIOLOGY_CHAPTERS : allDecks();
+    if (dseMode) {
+      const chapters = Object.values(decks);
+      const total = chapters.reduce((sum, cards) => sum + cards.length, 0);
+      $("#dseCount").textContent = `${total} vocabulary cards across ${chapters.length} chapters`;
+    }
+    $(dseMode ? "#dseDeckList" : "#deckList").innerHTML = Object.keys(decks).map((name) => {
       const cards = cardsOf(name);
       const m = cards.filter(mastered).length, due = cards.filter(isDue).length;
       const pct = cards.length ? Math.round((m / cards.length) * 100) : 0;
       return `<div class="deck" data-deck="${esc(name)}">
-        <div class="deck-mascot" aria-hidden="true">${esc(DECK_CHARACTERS[name] || "🌟")}</div>
+        ${dseMode ? "" : `<div class="deck-mascot" aria-hidden="true">${esc(DECK_CHARACTERS[name] || "🌟")}</div>`}
         <h3>${esc(name)}</h3>
-        <div class="muted">${cards.length} little words · ${due} to practise</div>
+        <div class="muted">${cards.length} ${dseMode ? "terms" : "little words"} · ${due} to practise</div>
         <div class="bar"><div style="width:${pct}%"></div></div>
         <div class="muted">${pct}% learned</div>
-        <div class="row"><button data-act="study">Play</button><button data-act="quiz" class="secondary">Word game</button></div>
+        <div class="row"><button data-act="study">${dseMode ? "Study" : "Play"}</button><button data-act="quiz" class="secondary">${dseMode ? "Quiz" : "Word game"}</button></div>
       </div>`;
     }).join("");
   }
-  $("#deckList").addEventListener("click", (e) => {
+  function openDeck(e) {
     const d = e.target.closest(".deck"); if (!d) return;
     const act = e.target.dataset.act || "study";
     $("#studyDeck").value = d.dataset.deck; $("#quizDeck").value = d.dataset.deck;
     show(act);
     if (act === "quiz") startQuiz();
-  });
+  }
+  for (const list of [$("#deckList"), $("#dseDeckList")]) list.addEventListener("click", openDeck);
 
   // ---------- Study (spaced repetition) ----------
   let queue = [], current = null, forceAll = false;
@@ -113,7 +135,7 @@
     $("#studyDone").classList.toggle("hidden", !done);
     $("#studyInfo").textContent = done ? "" : `${queue.length + 1} card(s) left in this session`;
     if (done) return;
-    const front = `<div class="box">⭐ ${prog(current.id).box}</div><div class="picture" aria-hidden="true">${esc(current.picture)}</div><div class="word">${esc(current.word)}</div><div class="pos">${esc(current.pos)}</div>`;
+    const front = `<div class="box">⭐ ${prog(current.id).box}</div>${pictureMarkup(current, "picture")}<div class="word">${esc(current.word)}</div>${current.pos ? `<div class="pos">${esc(current.pos)}</div>` : ""}`;
     const back = `<div class="def">${esc(current.def)}</div>${current.ex ? `<div class="ex">“${esc(current.ex)}”</div>` : ""}`;
     const rev = $("#reverse").checked;
     setTimeout(() => {
@@ -179,6 +201,14 @@
 
   // ---------- Quiz ----------
   let quiz = null;
+  function clearQuiz() {
+    quiz = null;
+    $("#quizBox").classList.add("hidden");
+    $("#quizResult").classList.add("hidden");
+  }
+  function pictureMarkup(card, className = "") {
+    return card.picture ? `<span class="${className}" aria-hidden="true">${esc(card.picture)}</span>` : "";
+  }
   function startQuiz() {
     fillDeckSelects();
     const deck = $("#quizDeck").value, cards = cardsOf(deck);
@@ -198,7 +228,7 @@
     $("#quizOptions").classList.toggle("hidden", !mc); $("#typeForm").classList.toggle("hidden", mc);
     if (mc) {
       const opts = shuffle([q, ...shuffle(quiz.pool.filter((c) => c.word !== q.word)).slice(0, 3)]);
-      $("#quizOptions").innerHTML = opts.map((o) => `<button data-w="${esc(o.word)}"><span aria-hidden="true">${esc(o.picture)}</span> ${esc(o.word)}</button>`).join("");
+      $("#quizOptions").innerHTML = opts.map((o) => `<button data-w="${esc(o.word)}">${pictureMarkup(o)} ${esc(o.word)}</button>`).join("");
     } else {
       $("#typeInput").value = ""; $("#typeInput").disabled = false; $("#typeInput").focus();
     }
@@ -229,6 +259,7 @@
     $("#againQuiz").onclick = startQuiz;
   }
   $("#startQuiz").addEventListener("click", startQuiz);
+  $("#quizDeck").addEventListener("change", clearQuiz);
   $("#quizOptions").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) answer(b.dataset.w); });
   $("#typeForm").addEventListener("submit", (e) => { e.preventDefault(); answer($("#typeInput").value); });
   $("#nextQ").addEventListener("click", nextQ);
