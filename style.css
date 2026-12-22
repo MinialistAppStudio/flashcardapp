@@ -136,6 +136,13 @@ body.dark .dse-intro h2, body.dark .chapter-grid h3, body.dark .dse-context { co
 #mathsPastPapers { margin-top: 0; scroll-margin-top: 10rem; }
 .past-paper-years { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
 .past-paper-years a { display: inline-block; padding: .55rem .85rem; border: 1px solid var(--muted); border-radius: .75rem; font-weight: 750; }
+.table-scroll { overflow-x: auto; margin: 1rem 0; }
+.past-paper-map { width: 100%; border-collapse: collapse; text-align: left; }
+.past-paper-map caption { text-align: left; font-weight: 750; margin-bottom: .5rem; }
+.past-paper-map th, .past-paper-map td { padding: .65rem .75rem; border-bottom: 1px solid #d8d1df; vertical-align: top; }
+.past-paper-map tbody th { white-space: nowrap; }
+.past-paper-map td:last-child { white-space: nowrap; }
+.past-paper-map a { font-weight: 700; }
 .chapter-grid .deck { display: flex; flex-direction: column; }
 .chapter-grid .deck .row { margin-top: auto; padding-top: 10px; }
 .toolbar select { max-width: 100%; }
