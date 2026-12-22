@@ -1,21 +1,20 @@
-# 📚 FlashCard App
+# 🌈 Word Pals
 
-A free vocabulary flash card web app for secondary school students.
+A cheerful first-words flash card app for kindergarten and early readers.
 
-## Features
-- 5 built-in vocabulary decks (academic words, adjectives, verbs, science, feelings)
-- Flip cards with spaced repetition (Leitner system) – hard words come back sooner
-- 🔊 Pronunciation (text-to-speech)
-- 📝 Quizzes: multiple choice or type the word
-- ✏️ Create your own decks, bulk import, export/import backups
-- ⭐ XP points, 🔥 daily streak, progress bars, dark mode
-- Works on phones, tablets and computers; no login – progress is saved in the browser
+## What little learners can do
+- Meet four friendly animal pals and explore 48 picture-supported first words.
+- Turn over big flash cards, hear words read aloud, and practise at their own pace.
+- Play a simple pick-the-word game or try typing with a grown-up.
+- Earn stars, revisit tricky words, and save progress on the same device.
+- Grown-ups can add custom words and make a backup of the learner's word lists.
+
+No login, tracking, external images, or build tools needed. The app works offline after it has loaded once.
 
 ## Publish on GitHub Pages
-1. Create a new public repository named **`flashcardapp`**.
-2. Upload `index.html`, `style.css`, `app.js` and `words.js` to the repository root.
-3. Go to **Settings → Pages**, set *Source* to **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
-4. After a minute, open `https://<your-username>.github.io/flashcardapp/`.
+1. Upload `index.html`, `style.css`, `app.js`, and `words.js` to the repository root.
+2. Go to **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
+3. Open `https://<your-username>.github.io/flashcardapp/` after Pages finishes deploying.
 
-## Adding more built-in words
-Edit `words.js` – each entry is `["word", "part of speech", "meaning", "example sentence"]`.
+## Add or change the picture words
+Edit `words.js`. Each word is `[word, kind, child-friendly clue, example sentence, picture emoji]`. Deck characters are set in `DECK_CHARACTERS`.

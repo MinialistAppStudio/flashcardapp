@@ -3,32 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FlashCard App – Vocabulary for Secondary Students</title>
-<meta name="description" content="Free vocabulary flash cards with spaced repetition, quizzes and pronunciation for secondary school students.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<title>Word Pals – Little Learners Flash Cards</title>
+<meta name="description" content="A cheerful first-words flash card app with friendly animal characters, read-aloud words and simple games.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>📚 FlashCard App</h1>
+  <h1>🌈 Word Pals</h1>
   <div class="stats-bar">
     <span title="Day streak">🔥 <b id="streak">0</b></span>
-    <span title="Total XP">⭐ <b id="xp">0</b> XP</span>
+    <span title="Stars earned">⭐ <b id="xp">0</b> stars</span>
     <button id="themeBtn" class="icon-btn" title="Toggle dark mode">🌙</button>
   </div>
 </header>
 
 <nav>
-  <button data-view="home" class="active">🏠 Decks</button>
-  <button data-view="study">🃏 Study</button>
-  <button data-view="quiz">📝 Quiz</button>
-  <button data-view="manage">✏️ My Words</button>
+  <button data-view="home" class="active">🏡 Word Garden</button>
+  <button data-view="study">🃏 Play & learn</button>
+  <button data-view="quiz">🎈 Word game</button>
+  <button data-view="manage">🖍️ My words</button>
 </nav>
 
 <main>
   <!-- HOME -->
   <section id="home" class="view active">
-    <h2>Choose a deck</h2>
+    <div class="welcome">
+      <div class="welcome-copy">
+        <p class="eyebrow">A happy place to learn</p>
+        <h2>Let's grow our words!</h2>
+        <p>Pick a little game and learn with your new animal friends.</p>
+      </div>
+      <div class="friends" aria-label="Your animal friends: bear, frog, fox and panda">
+        <span class="friend bear" title="Benny Bear">🐻</span>
+        <span class="friend frog" title="Freddie Frog">🐸</span>
+        <span class="friend fox" title="Fifi Fox">🦊</span>
+        <span class="friend panda" title="Pip Panda">🐼</span>
+        <span class="sparkle sparkle-one">✨</span><span class="sparkle sparkle-two">⭐</span>
+      </div>
+    </div>
+    <h2 class="section-title">Pick a word garden 🌼</h2>
     <div id="deckList" class="deck-grid"></div>
   </section>
 
@@ -36,8 +50,8 @@
   <section id="study" class="view">
     <div class="toolbar">
       <select id="studyDeck"></select>
-      <label><input type="checkbox" id="dueOnly" checked> Due cards only</label>
-      <label><input type="checkbox" id="reverse"> Definition first</label>
+      <label><input type="checkbox" id="dueOnly" checked> Words to practise</label>
+      <label><input type="checkbox" id="reverse"> Show the clue first</label>
     </div>
     <p id="studyInfo" class="muted"></p>
     <div id="cardArea">
@@ -47,20 +61,20 @@
           <div class="card-face back" id="cardBack"></div>
         </div>
       </div>
-      <p class="muted hint">Tap card or press <kbd>Space</kbd> to flip</p>
+      <p class="muted hint">Tap your card to turn it over!</p>
       <div class="actions">
-        <button id="speakBtn" class="secondary">🔊 Listen</button>
+        <button id="speakBtn" class="secondary">🔊 Say the word</button>
       </div>
       <div class="actions rate" id="rateBtns">
-        <button class="bad" data-rate="0">😕 Again <kbd>1</kbd></button>
-        <button class="ok" data-rate="1">🙂 Good <kbd>2</kbd></button>
-        <button class="good" data-rate="2">😎 Easy <kbd>3</kbd></button>
+        <button class="bad" data-rate="0">🐣 Try again</button>
+        <button class="ok" data-rate="1">🙂 I know it</button>
+        <button class="good" data-rate="2">🌟 Easy!</button>
       </div>
     </div>
     <div id="studyDone" class="done hidden">
       <h2>🎉 Great job!</h2>
-      <p>No more cards due in this deck right now.</p>
-      <button id="studyAll">Practise all cards anyway</button>
+      <p>You learned all your words for now. Hooray!</p>
+      <button id="studyAll">Play with the words again</button>
     </div>
   </section>
 
@@ -68,11 +82,11 @@
   <section id="quiz" class="view">
     <div class="toolbar">
       <select id="quizDeck"></select>
-      <select id="quizType">
-        <option value="mc">Multiple choice</option>
+      <select id="quizType" aria-label="Choose a word game">
+        <option value="mc">Pick the word</option>
         <option value="type">Type the word</option>
       </select>
-      <button id="startQuiz">Start quiz (10 Qs)</button>
+      <button id="startQuiz">Let's play! 🎉</button>
     </div>
     <div id="quizBox" class="hidden">
       <div class="progress"><div id="quizProgress"></div></div>
@@ -101,7 +115,7 @@
       <button type="submit">➕ Add word</button>
     </form>
     <details>
-      <summary>📋 Bulk import (one per line: <code>word | meaning | example</code>)</summary>
+      <summary>📋 Add lots of words (one per line: <code>word | meaning | example</code>)</summary>
       <textarea id="bulkText" rows="6" placeholder="abundant | existing in large quantities | Fruit is abundant in summer."></textarea>
       <button id="bulkBtn">Import into deck above</button>
     </details>
@@ -114,7 +128,7 @@
   </section>
 </main>
 
-<footer>Made for secondary school learners · Progress saved in your browser</footer>
+<footer>Made with ❤️ for little learners · Your stars stay on this device</footer>
 <div id="toast"></div>
 <script src="words.js"></script>
 <script src="app.js"></script>

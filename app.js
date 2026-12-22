@@ -26,7 +26,9 @@
     return decks;
   }
   function cardsOf(deck) {
-    return (allDecks()[deck] || []).map(([word, pos, def, ex]) => ({ id: deck + "::" + word, deck, word, pos, def, ex }));
+    return (allDecks()[deck] || []).map(([word, pos, def, ex, picture]) => ({
+      id: deck + "::" + word, deck, word, pos, def, ex, picture: picture || DECK_CHARACTERS[deck] || "🌟"
+    }));
   }
   const prog = (id) => state.progress[id] || { box: 0, due: 0 };
   const isDue = (c) => prog(c.id).due <= Date.now();
@@ -77,11 +79,12 @@
       const m = cards.filter(mastered).length, due = cards.filter(isDue).length;
       const pct = cards.length ? Math.round((m / cards.length) * 100) : 0;
       return `<div class="deck" data-deck="${esc(name)}">
+        <div class="deck-mascot" aria-hidden="true">${esc(DECK_CHARACTERS[name] || "🌟")}</div>
         <h3>${esc(name)}</h3>
-        <div class="muted">${cards.length} words · ${due} due</div>
+        <div class="muted">${cards.length} little words · ${due} to practise</div>
         <div class="bar"><div style="width:${pct}%"></div></div>
-        <div class="muted">${pct}% mastered</div>
-        <div class="row"><button data-act="study">Study</button><button data-act="quiz" class="secondary">Quiz</button></div>
+        <div class="muted">${pct}% learned</div>
+        <div class="row"><button data-act="study">Play</button><button data-act="quiz" class="secondary">Word game</button></div>
       </div>`;
     }).join("");
   }
@@ -110,7 +113,7 @@
     $("#studyDone").classList.toggle("hidden", !done);
     $("#studyInfo").textContent = done ? "" : `${queue.length + 1} card(s) left in this session`;
     if (done) return;
-    const front = `<div class="box">Level ${prog(current.id).box}/5</div><div class="word">${esc(current.word)}</div><div class="pos">${esc(current.pos)}</div>`;
+    const front = `<div class="box">⭐ ${prog(current.id).box}</div><div class="picture" aria-hidden="true">${esc(current.picture)}</div><div class="word">${esc(current.word)}</div><div class="pos">${esc(current.pos)}</div>`;
     const back = `<div class="def">${esc(current.def)}</div>${current.ex ? `<div class="ex">“${esc(current.ex)}”</div>` : ""}`;
     const rev = $("#reverse").checked;
     setTimeout(() => {
@@ -161,14 +164,14 @@
     const q = quiz.cards[quiz.i];
     quiz.answered = false;
     $("#quizProgress").style.width = (quiz.i / quiz.cards.length) * 100 + "%";
-    $("#quizCount").textContent = `Question ${quiz.i + 1} of ${quiz.cards.length} · Score ${quiz.score}`;
+    $("#quizCount").textContent = `Word ${quiz.i + 1} of ${quiz.cards.length} · Stars ${quiz.score}`;
     $("#quizFeedback").textContent = ""; $("#nextQ").classList.add("hidden");
     $("#quizQ").innerHTML = `Which word means: <b>${esc(q.def)}</b>?`;
     const mc = quiz.type === "mc";
     $("#quizOptions").classList.toggle("hidden", !mc); $("#typeForm").classList.toggle("hidden", mc);
     if (mc) {
       const opts = shuffle([q, ...shuffle(quiz.pool.filter((c) => c.word !== q.word)).slice(0, 3)]);
-      $("#quizOptions").innerHTML = opts.map((o) => `<button data-w="${esc(o.word)}">${esc(o.word)}</button>`).join("");
+      $("#quizOptions").innerHTML = opts.map((o) => `<button data-w="${esc(o.word)}"><span aria-hidden="true">${esc(o.picture)}</span> ${esc(o.word)}</button>`).join("");
     } else {
       $("#typeInput").value = ""; $("#typeInput").disabled = false; $("#typeInput").focus();
     }
@@ -193,7 +196,7 @@
     const pct = Math.round((quiz.score / quiz.cards.length) * 100);
     const msg = pct === 100 ? "🏆 Perfect score!" : pct >= 70 ? "🌟 Well done!" : "💪 Keep practising!";
     $("#quizResult").innerHTML = `<h2>${msg}</h2><p>You scored <b>${quiz.score}/${quiz.cards.length}</b> (${pct}%)</p>
-      ${quiz.wrong.length ? `<p class="muted">Review: ${quiz.wrong.map((w) => `<b>${esc(w.word)}</b>`).join(", ")}</p>` : ""}
+      ${quiz.wrong.length ? `<p class="muted">Let's practise: ${quiz.wrong.map((w) => `<b>${esc(w.word)}</b>`).join(", ")}</p>` : ""}
       <button id="againQuiz">Try again</button>`;
     $("#quizResult").classList.remove("hidden");
     $("#againQuiz").onclick = startQuiz;
@@ -216,7 +219,7 @@
     $("#customList").innerHTML = entries.length ? entries.map(([deck, words]) =>
       `<h3>${esc(deck)} <span class="muted">(${words.length})</span></h3>` +
       words.map((w, i) => `<div class="word-row"><span><b>${esc(w[0])}</b> – ${esc(w[2])}</span><button data-deck="${esc(deck)}" data-i="${i}" title="Delete">✕</button></div>`).join("")
-    ).join("") : `<p class="muted">You haven't added any words yet. Add words from your class lessons above!</p>`;
+    ).join("") : `<p class="muted">You haven't added any words yet. Ask a grown-up to add some for you!</p>`;
   }
   $("#addForm").addEventListener("submit", (e) => {
     e.preventDefault();

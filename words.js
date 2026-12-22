@@ -1,69 +1,66 @@
-// Built-in vocabulary decks. Format: [word, part of speech, meaning, example]
+// First-word decks. Format: [word, part of speech, meaning, example, picture]
+const DECK_CHARACTERS = {
+  "Animal Friends": "🦊",
+  "Colors & Shapes": "🐸",
+  "Yummy Food": "🐻",
+  "My Little World": "🐼"
+};
+
 const BUILTIN_DECKS = {
-  "Everyday Academic Words": [
-    ["analyse", "verb", "to examine something in detail to understand it", "We will analyse the results of the experiment."],
-    ["evaluate", "verb", "to judge the value or quality of something", "Evaluate the strengths of each argument."],
-    ["significant", "adjective", "important or large enough to be noticed", "There was a significant change in temperature."],
-    ["evidence", "noun", "facts or signs that show something is true", "Use evidence from the text to support your answer."],
-    ["interpret", "verb", "to explain the meaning of something", "How do you interpret the poet's message?"],
-    ["approach", "noun", "a way of dealing with something", "Try a different approach to solve the problem."],
-    ["concept", "noun", "an idea or principle", "Gravity is a difficult concept for some students."],
-    ["establish", "verb", "to start or set up something that lasts", "The school was established in 1950."],
-    ["indicate", "verb", "to show or point out", "The graph indicates a rise in sales."],
-    ["require", "verb", "to need something", "This task requires careful thought."],
-    ["structure", "noun", "the way parts are arranged or organised", "The essay has a clear structure."],
-    ["contrast", "verb", "to compare to show differences", "Contrast the two characters in the story."]
+  "Animal Friends": [
+    ["cat", "noun", "A fluffy pet that says meow.", "The cat is soft.", "🐱"],
+    ["dog", "noun", "A friendly pet that says woof.", "The dog can run.", "🐶"],
+    ["bird", "noun", "An animal with wings and feathers.", "The bird can fly.", "🐦"],
+    ["fish", "noun", "An animal that swims in water.", "The fish is in the pond.", "🐠"],
+    ["frog", "noun", "A little green animal that can hop.", "The frog jumps.", "🐸"],
+    ["duck", "noun", "A bird that likes to swim.", "The duck says quack.", "🦆"],
+    ["bear", "noun", "A big, furry animal.", "The bear likes honey.", "🐻"],
+    ["rabbit", "noun", "A soft animal with long ears.", "The rabbit hops.", "🐰"],
+    ["cow", "noun", "A farm animal that says moo.", "The cow eats grass.", "🐮"],
+    ["sheep", "noun", "A farm animal with a woolly coat.", "The sheep is fluffy.", "🐑"],
+    ["horse", "noun", "A big animal that can run and carry people.", "The horse runs fast.", "🐴"],
+    ["lion", "noun", "A big cat with a fluffy mane.", "The lion has a loud roar.", "🦁"]
   ],
-  "Descriptive Adjectives": [
-    ["abundant", "adjective", "existing in large quantities; plentiful", "Fish are abundant in this river."],
-    ["fragile", "adjective", "easily broken or damaged", "Be careful, the vase is fragile."],
-    ["vivid", "adjective", "very bright or producing clear images in the mind", "She gave a vivid description of the storm."],
-    ["reluctant", "adjective", "unwilling and hesitant", "He was reluctant to speak in front of the class."],
-    ["ancient", "adjective", "belonging to the very distant past", "We visited an ancient temple."],
-    ["generous", "adjective", "willing to give more than is expected", "It was generous of you to share your lunch."],
-    ["anxious", "adjective", "worried or nervous", "I felt anxious before the exam."],
-    ["obvious", "adjective", "easy to see or understand", "The answer seemed obvious."],
-    ["curious", "adjective", "eager to know or learn something", "Cats are curious animals."],
-    ["enormous", "adjective", "very large in size or amount", "An enormous wave hit the shore."],
-    ["diligent", "adjective", "hard-working and careful", "A diligent student revises every day."],
-    ["humble", "adjective", "not proud; modest", "Despite winning, she remained humble."]
+  "Colors & Shapes": [
+    ["red", "color", "The color of a strawberry.", "I see a red apple.", "🍓"],
+    ["blue", "color", "The color of the sky on a sunny day.", "The sky is blue.", "🫐"],
+    ["yellow", "color", "The color of the sun.", "The duck is yellow.", "🌞"],
+    ["green", "color", "The color of fresh grass.", "The frog is green.", "🍏"],
+    ["orange", "color", "The color of a carrot.", "I have an orange ball.", "🥕"],
+    ["purple", "color", "A color like a plum.", "The flower is purple.", "🍇"],
+    ["pink", "color", "A light red color.", "The pig is pink.", "🩷"],
+    ["black", "color", "The darkest color.", "The cat is black.", "🐈‍⬛"],
+    ["circle", "shape", "A round shape with no corners.", "The ball is a circle.", "⚽"],
+    ["square", "shape", "A shape with four equal sides.", "The window is a square.", "🟦"],
+    ["star", "shape", "A shape that shines in the night sky.", "I drew a yellow star.", "⭐"],
+    ["heart", "shape", "A shape we use to show love.", "I drew you a heart.", "❤️"]
   ],
-  "Useful Verbs": [
-    ["persuade", "verb", "to make someone agree to do or believe something", "She persuaded her parents to buy a dog."],
-    ["investigate", "verb", "to examine carefully to discover the truth", "Police are investigating the crime."],
-    ["predict", "verb", "to say what will happen in the future", "Can you predict the ending of the story?"],
-    ["demonstrate", "verb", "to show clearly how something works", "The teacher demonstrated the experiment."],
-    ["consume", "verb", "to use up or eat/drink", "Cars consume a lot of fuel."],
-    ["emerge", "verb", "to come out or appear", "The sun emerged from behind the clouds."],
-    ["hesitate", "verb", "to pause before doing something because unsure", "Don't hesitate to ask questions."],
-    ["accomplish", "verb", "to succeed in doing something", "We accomplished our goal."],
-    ["observe", "verb", "to watch carefully", "Observe how the colour changes."],
-    ["exaggerate", "verb", "to describe something as bigger or worse than it is", "He always exaggerates his stories."],
-    ["contribute", "verb", "to give or add something to help", "Everyone contributed ideas to the project."],
-    ["acquire", "verb", "to get or gain something", "She acquired new skills during the holiday."]
+  "Yummy Food": [
+    ["apple", "food", "A crunchy fruit that can be red or green.", "I eat an apple.", "🍎"],
+    ["banana", "food", "A long, soft, yellow fruit.", "The banana is sweet.", "🍌"],
+    ["bread", "food", "A food made from flour. It makes yummy toast.", "I have bread for lunch.", "🍞"],
+    ["cheese", "food", "A tasty food made from milk.", "The mouse likes cheese.", "🧀"],
+    ["egg", "food", "A food with a shell that a hen lays.", "I had an egg for breakfast.", "🥚"],
+    ["milk", "food", "A white drink that comes from a cow.", "I drink a glass of milk.", "🥛"],
+    ["pizza", "food", "A round meal with cheese on top.", "We shared a pizza.", "🍕"],
+    ["carrot", "food", "A crunchy orange vegetable.", "The rabbit eats a carrot.", "🥕"],
+    ["cake", "food", "A sweet treat for a party.", "We ate cake at the party.", "🎂"],
+    ["water", "drink", "A clear drink that helps us grow.", "I drink water after playing.", "💧"],
+    ["grapes", "food", "Small, juicy fruits that grow in a bunch.", "The grapes are purple.", "🍇"],
+    ["cookie", "food", "A small, sweet, crunchy treat.", "I shared my cookie.", "🍪"]
   ],
-  "Science & Nature": [
-    ["habitat", "noun", "the natural home of an animal or plant", "The polar bear's habitat is the Arctic."],
-    ["photosynthesis", "noun", "the process plants use to make food from sunlight", "Photosynthesis produces oxygen."],
-    ["erosion", "noun", "the gradual wearing away of land by wind or water", "Coastal erosion is destroying the cliffs."],
-    ["hypothesis", "noun", "an idea that can be tested by experiment", "Our hypothesis was proved correct."],
-    ["organism", "noun", "a living thing", "Bacteria are tiny organisms."],
-    ["pollution", "noun", "harmful substances in the air, water or soil", "Air pollution is a problem in big cities."],
-    ["evaporate", "verb", "to change from liquid into gas", "Water evaporates when heated."],
-    ["predator", "noun", "an animal that hunts other animals", "The lion is a predator."],
-    ["renewable", "adjective", "able to be replaced naturally", "Solar power is a renewable energy source."],
-    ["climate", "noun", "the usual weather conditions of a place", "The climate here is warm and dry."]
-  ],
-  "Feelings & Character": [
-    ["confident", "adjective", "sure of yourself and your abilities", "She felt confident before her speech."],
-    ["frustrated", "adjective", "annoyed because you cannot do something", "He got frustrated with the puzzle."],
-    ["grateful", "adjective", "feeling thankful", "I'm grateful for your help."],
-    ["jealous", "adjective", "unhappy because someone has what you want", "She was jealous of her sister's new phone."],
-    ["courageous", "adjective", "brave; not afraid of danger", "The courageous firefighter saved the child."],
-    ["stubborn", "adjective", "refusing to change your mind", "My brother is too stubborn to say sorry."],
-    ["empathy", "noun", "the ability to understand others' feelings", "Good friends show empathy."],
-    ["optimistic", "adjective", "hopeful about the future", "Stay optimistic, things will improve."],
-    ["embarrassed", "adjective", "feeling shy or ashamed in front of others", "I was embarrassed when I tripped."],
-    ["determined", "adjective", "having made a firm decision to do something", "She was determined to win the race."]
+  "My Little World": [
+    ["sun", "thing", "The bright, warm light in the daytime sky.", "The sun is shining.", "☀️"],
+    ["moon", "thing", "The round light we can see at night.", "The moon is up.", "🌙"],
+    ["tree", "thing", "A tall plant with a trunk and branches.", "The bird sits in the tree.", "🌳"],
+    ["flower", "thing", "A colorful part of a plant that can smell nice.", "I picked a flower.", "🌼"],
+    ["house", "thing", "A place where people live.", "My house has a red door.", "🏠"],
+    ["book", "thing", "Pages with a story or pictures to read.", "I like my book.", "📖"],
+    ["ball", "thing", "A round toy we can throw or kick.", "Let's kick the ball.", "🏀"],
+    ["car", "thing", "A vehicle with wheels that people can ride in.", "The car goes beep beep.", "🚗"],
+    ["hat", "thing", "Something we wear on our head.", "I wear a hat in the sun.", "🧢"],
+    ["shoe", "thing", "Something we wear on our foot.", "I put on my shoe.", "👟"],
+    ["happy", "feeling", "Feeling glad and full of smiles.", "I feel happy when I play.", "😊"],
+    ["sleepy", "feeling", "Feeling ready to go to bed.", "The sleepy bear yawns.", "😴"]
   ]
 };
