@@ -236,3 +236,5 @@ footer { font-weight: 650; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
 #p6ActivityTitle:focus { outline: none; }
+.p6-modal[open] { position: fixed; inset: 0; margin: auto; height: fit-content; z-index: 50; overflow-y: auto; }
+.p6-modal-fallback[open] { display: block; box-shadow: 0 0 0 100vmax rgba(40, 30, 80, .55); }

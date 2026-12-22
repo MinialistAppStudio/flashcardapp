@@ -124,7 +124,22 @@
   function closeActivity() {
     activity = null;
     ui.Feedback.textContent = "";
-    if (ui.Activity.open) ui.Activity.close();
+    if (!ui.Activity.open) return;
+    if (typeof ui.Activity.close === "function") ui.Activity.close();
+    else {
+      ui.Activity.removeAttribute("open");
+      renderDashboard();
+    }
+  }
+  function openActivity() {
+    if (ui.Activity.open) return;
+    try {
+      ui.Activity.showModal();
+    } catch {
+      // Older browsers without <dialog> support: show it as a fixed overlay instead.
+      ui.Activity.classList.add("p6-modal-fallback");
+      ui.Activity.setAttribute("open", "");
+    }
   }
   function chooseProfile(index) {
     if (index !== state.active && !update((next) => { next.active = index; })) {
@@ -198,7 +213,7 @@
     ui.Reveal.hidden = ui.FrontHint.hidden = !on;
   }
   function showActivity(title, position, total) {
-    if (!ui.Activity.open) ui.Activity.showModal();
+    openActivity();
     ui.ActivityTitle.textContent = title;
     ui.ActivityProgress.textContent = `${position} / ${total}`;
     ui.Feedback.textContent = "";
