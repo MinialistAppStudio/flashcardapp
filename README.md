@@ -21,8 +21,10 @@ Choose **Form 4 Maths** to start with **Chapter 2: Quadratic Equations (II)**. S
 
 The 120 original HKDSE-style cards are not official past-paper questions. Choose one knowledge area or a shuffled mix of all six, flip to see the answer, then expand **Show step-by-step explanation**. The chapter follows the quadratic equations objectives in the [EDB Mathematics Compulsory Part](https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf).
 
+Questions use native MathML for exam-style notation, with no external renderer. In `maths-questions.js`, use `$...$` for inline maths and `[[...]]` for a centred equation. Use braces to group a whole numerator, denominator or radicand without showing brackets, e.g. `{2 ± √6}/2`.
+
 ## Publish on GitHub Pages
-1. Upload `index.html`, `style.css`, `app.js`, `words.js`, `biology.js`, `maths-questions.js`, `maths.js`, and `analytics.js` to the repository root.
+1. Upload `index.html`, `style.css`, `app.js`, `words.js`, `biology.js`, `maths-questions.js`, `maths-notation.js`, `maths.js`, and `analytics.js` to the repository root.
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
 3. Open `https://<your-username>.github.io/flashcardapp/` after Pages finishes deploying.
 

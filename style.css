@@ -121,7 +121,12 @@ body.dark .dse-intro h2, body.dark .chapter-grid h3, body.dark .dse-context { co
 #maths details > summary { font-weight: 750; cursor: pointer; }
 .maths-card { padding: clamp(16px, 4vw, 28px); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
 .maths-card p { margin-top: 0; overflow-wrap: anywhere; }
-#mathsQuestion, #mathsBack { white-space: pre-line; font-size: 1.15rem; line-height: 1.55; }
+#mathsQuestion, #mathsBack { white-space: pre-line; font-size: 1.15rem; line-height: 1.6; }
+.maths-paper { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; padding: 1rem 0; border-top: 1px solid var(--muted); font-family: Georgia, "Times New Roman", serif; }
+#mathsQuestionNumber { font-weight: bold; font-size: 1.15rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+#mathsQuestion { margin-bottom: 0; }
+.maths-equation { display: block; overflow-x: auto; margin: .65em 0; padding: .2em .25em; }
+.maths-equation > math { width: max-content; margin-inline: auto; font-size: 1.12em; }
 #mathsBack { margin-top: 18px; }
 #mathsSteps { padding-inline-start: 1.5em; }
 #mathsSteps li + li { margin-top: .55em; }

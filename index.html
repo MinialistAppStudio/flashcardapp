@@ -79,7 +79,10 @@
     </div>
     <article class="maths-card">
       <p id="mathsProgress" class="muted" aria-live="polite"></p>
-      <p id="mathsQuestion"></p>
+      <div class="maths-paper">
+        <p id="mathsQuestionNumber"></p>
+        <p id="mathsQuestion"></p>
+      </div>
       <button id="mathsFlip" type="button" aria-expanded="false" aria-controls="mathsBack">Flip to answer</button>
       <div id="mathsBack" hidden>
         <p><strong>Answer:</strong> <span id="mathsAnswer"></span></p>
@@ -192,6 +195,7 @@
 <script src="biology.js"></script>
 <script src="app.js"></script>
 <script src="maths-questions.js"></script>
+<script src="maths-notation.js"></script>
 <script src="maths.js"></script>
 <script src="analytics.js" data-measurement-id="G-Y6RFEWQ360" defer></script>
 </body>

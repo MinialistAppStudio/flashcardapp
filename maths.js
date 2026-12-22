@@ -37,9 +37,10 @@
   function renderCard() {
     const { question, answer, steps, area } = deck[index];
     $("#mathsProgress").textContent = `Card ${index + 1} of ${deck.length} · ${area}`;
-    $("#mathsQuestion").textContent = question;
-    $("#mathsAnswer").textContent = answer;
-    $("#mathsSteps").replaceChildren(...steps.map((step) => textElement("li", step)));
+    $("#mathsQuestionNumber").textContent = `${index + 1}.`;
+    renderMathsText($("#mathsQuestion"), question);
+    renderMathsText($("#mathsAnswer"), answer);
+    $("#mathsSteps").replaceChildren(...steps.map((step) => renderMathsText(document.createElement("li"), step)));
     previous.disabled = index === 0;
     next.disabled = index === deck.length - 1;
     showAnswer(false);
@@ -63,7 +64,7 @@
   for (const area of MATHS_AREAS) {
     topic.add(new Option(`${area.title} (${area.cards.length})`, area.id));
     const lesson = document.createElement("details");
-    const example = textElement("p", area.example);
+    const example = renderMathsText(document.createElement("p"), area.example);
     example.prepend(textElement("strong", "Worked example: "));
     const practise = textElement("button", `Practise this area (${area.cards.length})`);
     practise.type = "button";
@@ -73,7 +74,7 @@
       start();
       $("#mathsPracticeTitle").focus();
     });
-    lesson.append(textElement("summary", area.title), textElement("p", area.lesson), example, practise);
+    lesson.append(textElement("summary", area.title), renderMathsText(document.createElement("p"), area.lesson), example, practise);
     $("#mathsLessons").append(lesson);
   }
   topic.addEventListener("change", () => start());
