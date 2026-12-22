@@ -132,10 +132,37 @@
     nextCard();
   }
   function speak(text) {
-    if (!("speechSynthesis" in window)) return toast("Speech not supported on this device");
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; u.rate = 0.9;
-    speechSynthesis.speak(u);
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      toast("This device can't read words aloud. Ask a grown-up for help.");
+      return;
+    }
+
+    const speaker = window.speechSynthesis;
+    const voices = speaker.getVoices();
+    if (!voices.length) {
+      toast("No reading voice is available. Turn on a text-to-speech voice in device settings.");
+      return;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voice = voices.find((item) => /^en(-|_)/i.test(item.lang)) || voices[0];
+    utterance.voice = voice;
+    utterance.lang = voice.lang || "en-US";
+    utterance.rate = 0.82;
+    utterance.onstart = () => toast(`Listen: ${text}`);
+    utterance.onerror = (event) => {
+      if (event.error === "voice-unavailable") {
+        toast("This reading voice is unavailable. Choose another voice in device settings.");
+      } else if (event.error === "not-allowed") {
+        toast("Allow sound in your browser settings, then tap Hear the word again.");
+      } else if (event.error !== "canceled" && event.error !== "interrupted") {
+        toast("Couldn't play the word. Check your device sound settings and try again.");
+      }
+    };
+
+    speaker.cancel();
+    speaker.resume();
+    setTimeout(() => speaker.speak(utterance), 80);
   }
   $("#card").addEventListener("click", () => $("#card").classList.toggle("flipped"));
   $("#rateBtns").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) rate(+b.dataset.rate); });

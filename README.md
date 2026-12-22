@@ -4,7 +4,7 @@ A cheerful first-words flash card app for kindergarten and early readers.
 
 ## What little learners can do
 - Meet four friendly animal pals and explore 48 picture-supported first words.
-- Turn over big flash cards, hear words read aloud, and practise at their own pace.
+- Turn over big flash cards, hear each word read aloud, and practise at their own pace.
 - Play a simple pick-the-word game or try typing with a grown-up.
 - Earn stars, revisit tricky words, and save progress on the same device.
 - Grown-ups can add custom words and make a backup of the learner's word lists.
