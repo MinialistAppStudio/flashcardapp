@@ -117,7 +117,16 @@ h2 { color: #6651aa; }
 body.dark .dse-intro h2, body.dark .chapter-grid h3, body.dark .dse-context { color: #e2d4ff; }
 .dse-intro p:last-child { margin-bottom: 0; }
 #dseCount { font-weight: 750; }
-#dse a { color: inherit; }
+#dse a, #maths a { color: inherit; }
+#maths details > summary { font-weight: 750; cursor: pointer; }
+.maths-card { padding: clamp(16px, 4vw, 28px); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+.maths-card p { margin-top: 0; overflow-wrap: anywhere; }
+#mathsQuestion, #mathsBack { white-space: pre-line; font-size: 1.15rem; line-height: 1.55; }
+#mathsBack { margin-top: 18px; }
+#mathsSteps { padding-inline-start: 1.5em; }
+#mathsSteps li + li { margin-top: .55em; }
+#maths button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+#mathsPracticeTitle { scroll-margin-top: 10rem; }
 .chapter-grid .deck { display: flex; flex-direction: column; }
 .chapter-grid .deck .row { margin-top: auto; padding-top: 10px; }
 .toolbar select { max-width: 100%; }

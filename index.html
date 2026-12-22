@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Word Pals – First Words and HKDSE Biology</title>
-<meta name="description" content="Practise first words with friendly animal characters or revise Hong Kong Form 4 Biology with chapter flash cards and quizzes.">
+<title>Word Pals – First Words and HKDSE Revision</title>
+<meta name="description" content="Practise first words or revise Hong Kong Form 4 Biology and Mathematics with chapter flash cards.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -20,7 +20,8 @@
 
 <nav>
   <button data-view="home" class="active">🏡 Word Garden</button>
-  <button data-view="dse">Form 4 HKDSE</button>
+  <button data-view="dse">Form 4 Biology</button>
+  <button data-view="maths">Form 4 Maths</button>
   <button data-view="study">🃏 Play & learn</button>
   <button data-view="quiz">🎈 Word game</button>
   <button data-view="manage">🖍️ My words</button>
@@ -59,6 +60,39 @@
       <a href="https://www.edb.gov.hk/attachment/en/curriculum-development/kla/science-edu/Bio_C_and_A_Guide_updated_e_20151126.pdf">EDB Biology Curriculum and Assessment Guide</a>
       and an <a href="https://www.sfxc.edu.hk/docs/courseoutline/BIO_F4.pdf">example Form 4 teaching plan</a>.
     </p>
+  </section>
+
+  <section id="maths" class="view" aria-labelledby="mathsTitle">
+    <div class="dse-intro">
+      <p class="eyebrow">Hong Kong &middot; Form 4 HKDSE Mathematics</p>
+      <h2 id="mathsTitle">Chapter 2: Quadratic Equations (II)</h2>
+      <p>Start with the basics, then try original HKDSE-style questions. Chapter numbering varies by school and textbook.</p>
+      <p><a href="https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf">EDB Mathematics Compulsory Part</a></p>
+    </div>
+    <h3>Key knowledge areas</h3>
+    <div id="mathsLessons"></div>
+    <h3 id="mathsPracticeTitle" tabindex="-1">Practice flashcards</h3>
+    <div class="toolbar">
+      <label for="mathsTopic">Practice set</label>
+      <select id="mathsTopic"></select>
+      <button id="mathsShuffle" type="button" class="secondary">Shuffle set</button>
+    </div>
+    <article class="maths-card">
+      <p id="mathsProgress" class="muted" aria-live="polite"></p>
+      <p id="mathsQuestion"></p>
+      <button id="mathsFlip" type="button" aria-expanded="false" aria-controls="mathsBack">Flip to answer</button>
+      <div id="mathsBack" hidden>
+        <p><strong>Answer:</strong> <span id="mathsAnswer"></span></p>
+        <details id="mathsExplanation">
+          <summary>Show step-by-step explanation</summary>
+          <ol id="mathsSteps"></ol>
+        </details>
+      </div>
+    </article>
+    <div class="actions">
+      <button id="mathsPrevious" type="button" class="secondary">Previous card</button>
+      <button id="mathsNext" type="button">Next card</button>
+    </div>
   </section>
 
   <!-- STUDY -->
@@ -157,6 +191,8 @@
 <script src="words.js"></script>
 <script src="biology.js"></script>
 <script src="app.js"></script>
+<script src="maths-questions.js"></script>
+<script src="maths.js"></script>
 <script src="analytics.js" data-measurement-id="G-Y6RFEWQ360" defer></script>
 </body>
 </html>

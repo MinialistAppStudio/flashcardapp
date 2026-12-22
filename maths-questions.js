@@ -1,0 +1,216 @@
+// Original questions; variants use exact integer or fractional arithmetic.
+const MATHS_AREAS = (() => {
+  const signed = (n) => n < 0 ? ` − ${-n}` : ` + ${n}`;
+  const quadratic = (a, b, c) => {
+    const head = a === 1 ? "x²" : a === -1 ? "−x²" : `${a}x²`;
+    const linear = b ? `${b < 0 ? " − " : " + "}${Math.abs(b) === 1 ? "" : Math.abs(b)}x` : "";
+    return head + linear + (c ? signed(c) : "") + " = 0";
+  };
+  const factor = (root) => root ? `(x${signed(-root)})` : "x";
+  const card = (question, answer, ...steps) => ({ question, answer, steps });
+  const area = (id, title, lesson, example, cards) => ({
+    id, title, lesson, example, cards: cards.map((item) => ({ ...item, area: title }))
+  });
+
+  const foundations = [[1, 4], [-2, 5], [-6, -1], [0, 7], [3, 3], [-4, 2], [2, 8], [-7, 3],
+    [-5, -2], [1, -8], [-3, -3], [0, -9]].map(([r, s]) =>
+    card(`Solve ${quadratic(1, -r - s, r * s)} by factorisation.`, r === s ? `x = ${r} (repeated)` : `x = ${r} or ${s}`,
+      `Find two numbers whose sum is ${-r - s} and whose product is ${r * s}: ${-r} and ${-s}.`,
+      `Factor the left side as ${factor(r)}${factor(s)}. If a product is zero, at least one factor must be zero.`,
+      `Set each factor equal to zero. ${r === s ? "Both factors give the same root." : "Check both answers in the original equation."}`));
+  for (const [a, b, c] of [[2, -3, -2], [3, 2, -1], [2, 5, 2], [4, -4, 1]]) {
+    const d = b * b - 4 * a * c;
+    const root = Math.sqrt(d);
+    const answer = d === 0 ? `x = ${fraction(-b, 2 * a)} (repeated)` :
+      `x = ${fraction(-b + root, 2 * a)} or ${fraction(-b - root, 2 * a)}`;
+    foundations.push(card(`Use the quadratic formula to solve ${quadratic(a, b, c)}.`,
+      answer, `Read the signed coefficients: a = ${a}, b = ${b}, c = ${c}.`,
+      `Calculate Δ = (${b})² − 4(${a})(${c}) = ${d}.`,
+      `Substitute in x = (−b ± √Δ)/(2a): x = (${-b} ± √${d})/${2 * a}. The ± sign gives the plus and minus cases; simplify both.`));
+  }
+  foundations.push(
+    card("Use the quadratic formula to solve 2x² − 4x − 1 = 0. Give your answers in exact form.",
+      "x = (2 ± √6)/2.", "Read the signs carefully: a = 2, b = −4 and c = −1.",
+      "Δ = (−4)² − 4(2)(−1) = 24.",
+      "The formula gives x = (4 ± √24)/4. Since √24 = 2√6, simplify to (2 ± √6)/2."),
+    card("Solve 3x² + 2 = 0. State whether real roots exist and give the complex roots.",
+      "No real roots. In complex numbers, x = ±i√6/3.", "Rearrange to x² = −2/3.",
+      "A real square cannot be negative. In complex numbers, i² = −1, so x = ±i√(2/3).",
+      "Write √(2/3) as √6/3 to give the roots in simplified exact form."));
+
+  function fraction(n, d) {
+    const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+    const g = gcd(Math.abs(n), Math.abs(d));
+    const numerator = n / g * Math.sign(d), denominator = Math.abs(d) / g;
+    return denominator === 1 ? `${numerator}` : `${numerator}/${denominator}`;
+  }
+
+  const nature = [[1, 4, 3], [3, -6, 3], [1, 2, 5], [2, 8, 8], [2, -7, 3], [2, 3, 4],
+    [4, 0, -1], [9, -6, 1], [-1, 2, -5], [-2, -3, 2], [5, 0, 0], [3, -1, 2],
+    [3, 4, 1], [-4, 4, -1], [-2, 4, -3], [1, 0, -8], [16, 8, 1], [4, -3, 7]].map(([a, b, c]) => {
+    const d = b * b - 4 * a * c;
+    const verdict = d > 0 ? "two distinct real roots" : d === 0 ? "one repeated real root" : "no real roots";
+    return card(`Without solving ${quadratic(a, b, c)}, calculate its discriminant and state the nature of its roots.`,
+      `Δ = ${d}; ${verdict}.`, `In ax² + bx + c = 0, a = ${a}, b = ${b} and c = ${c}.`,
+      `Δ = b² − 4ac = (${b})² − 4(${a})(${c}) = ${d}.`,
+      d > 0 ? "A positive number has a positive square root, so +√Δ and −√Δ give different real answers."
+        : d === 0 ? "Since √0 = 0, the plus and minus branches give the same real answer."
+          : "The square of a real number cannot be negative, so √Δ is not real.");
+  });
+
+  const parameters = [];
+  for (const n of [2, 3, 4, 5, 6, 7]) {
+    parameters.push(
+      card(`Find all real values of k for which x² + kx + ${n * n} = 0 has a repeated root.`,
+        `k = −${2 * n} or ${2 * n}.`, `Here a = 1, b = k and c = ${n * n}, so Δ = k² − ${4 * n * n}.`,
+        `A repeated root requires Δ = 0, so k² = ${4 * n * n}.`,
+        `Both ${2 * n} and −${2 * n} square to ${4 * n * n}.`),
+      card(`Find the range of k for which x² + kx + ${n * n} = 0 has no real roots.`,
+        `−${2 * n} < k < ${2 * n}.`, `No real roots means Δ < 0, so k² − ${4 * n * n} < 0.`,
+        `The distance of k from zero must be less than ${2 * n}. This gives −${2 * n} < k < ${2 * n}.`,
+        "Do not include either endpoint: there the root is repeated, not absent."),
+      card(`Find the range of k for which 2x² − ${4 * n}x + k = 0 has two distinct real roots.`,
+        `k < ${2 * n * n}.`, `Compute Δ = (−${4 * n})² − 4(2)k = ${16 * n * n} − 8k.`,
+        `Two distinct real roots require Δ > 0, so 8k < ${16 * n * n}.`,
+        `Divide by positive 8, keeping the inequality direction: k < ${2 * n * n}.`));
+  }
+  parameters.push(
+    card("For which real values of k is (k − 2)x² + 6x + 3 = 0 a quadratic equation with distinct real roots?",
+      "k < 5 and k ≠ 2.", "First require k − 2 ≠ 0, otherwise the equation is linear.",
+      "Δ = 36 − 12(k − 2) = 60 − 12k. Require 60 − 12k > 0, giving k < 5.", "Remove k = 2 from that range."),
+    card("Find the range of k for which x² − 4x + k = 0 has at least one real root.",
+      "k ≤ 4.", "At least one real root includes both a repeated root and two distinct roots.",
+      "Use Δ = 16 − 4k ≥ 0. Reorder to 4k ≤ 16 and divide by 4.", "Keep k = 4 because x² − 4x + 4 = (x − 2)²."));
+
+  const relations = [[2, -7, 3], [3, 5, -2], [4, -11, 6], [1, 7, 10], [2, 1, -6],
+    [3, -10, 3], [5, 2, -3], [2, -8, 5], [4, 3, -1]].flatMap(([a, b, c]) => {
+    const sum = fraction(-b, a), product = fraction(c, a);
+    const squareSum = fraction(b * b - 2 * a * c, a * a);
+    return [
+      card(`The roots of ${quadratic(a, b, c)} are α and β. Find α + β and αβ without solving.`,
+        `α + β = ${sum}; αβ = ${product}.`, `Compare with ax² + bx + c = 0: a = ${a}, b = ${b}, c = ${c}.`,
+        `The sum is −b/a = (${-b})/${a}; the product is c/a = (${c})/${a}.`),
+      card(`The roots of ${quadratic(a, b, c)} are α and β. Find α² + β² without solving.`,
+        `α² + β² = ${squareSum}.`, `Get the sum S = −b/a = ${sum} and product P = c/a = ${product}.`,
+        `Since (α + β)² = α² + 2αβ + β², subtract 2P from S².`,
+        `Compute (${sum})² − 2(${product}) = ${squareSum}.`)
+    ];
+  });
+  relations.push(
+    card("The roots of 3x² − 8x + 2 = 0 are α and β. Find 1/α + 1/β without solving.",
+      "4", "Vieta gives S = α + β = 8/3 and P = αβ = 2/3. Neither root is zero.",
+      "Use a common denominator: 1/α + 1/β = (α + β)/(αβ) = (8/3)/(2/3) = 4."),
+    card("The roots of 2x² + 5x − 3 = 0 are α and β. Find (α − β)².",
+      "49/4", "S = −5/2 and P = −3/2.", "Expand (α − β)² to get S² − 4P.",
+      "Compute 25/4 − 4(−3/2) = 25/4 + 24/4 = 49/4."),
+    card("The roots of x² + 2x − 5 = 0 are α and β. Find α³ + β³.",
+      "−38", "S = −2 and P = −5.", "Expand (α + β)³ to see that α³ + β³ = S³ − 3PS.",
+      "Substitute: (−2)³ − 3(−5)(−2) = −8 − 30 = −38."),
+    card("The roots of 2x² + kx − 6 = 0 have sum 5. Find k and the product of the roots.",
+      "k = −10; product = −3.", "By Vieta, −k/2 = 5, so k = −10.",
+      "Use c/a to find the product: −6/2 = −3."));
+
+  const transformed = [[3, 1, 2], [-5, 3, -1], [4, -7, 1], [6, 4, 3], [-3, -8, 2],
+    [1, -4, -2]].flatMap(([s, p, k]) => {
+    const original = quadratic(1, -s, p);
+    return [
+      card(`The roots of ${original} are α and β. Form a monic equation with roots α and β, both shifted by ${k}.`,
+        quadratic(1, -s - 2 * k, p + k * s + k * k),
+        `The original sum is S = ${s} and the product is P = ${p}.`,
+        `The new sum is S + 2(${k}) = ${s + 2 * k}.`,
+        `The new product is (α + (${k}))(β + (${k})) = P + (${k})S + (${k})² = ${p + k * s + k * k}.`,
+        "Use x² − (new sum)x + new product = 0."),
+      card(`The roots of ${original} are α and β. Form an equation with integer coefficients whose roots are 1/α and 1/β.`,
+        quadratic(p < 0 ? -p : p, p < 0 ? s : -s, p < 0 ? -1 : 1),
+        `S = ${s} and P = ${p}. Since P ≠ 0, both reciprocals exist.`,
+        "The new sum is (α + β)/(αβ) = S/P; the new product is 1/P.",
+        `Put these into x² − (S/P)x + 1/P = 0. Multiply by P${p < 0 ? " and change all signs for a positive leading coefficient" : ""}.`),
+      card(`The roots of ${original} are α and β. Form a monic equation whose roots are α² and β².`,
+        quadratic(1, 2 * p - s * s, p * p),
+        `The original sum and product are S = ${s} and P = ${p}.`,
+        `The sum of the squares is S² − 2P = ${s * s - 2 * p}. Their product is P² = ${p * p}.`,
+        "Use x² − (new sum)x + new product = 0.")
+    ];
+  });
+  transformed.push(
+    card("One root of a monic quadratic is 3 + √2 and the other is 3 − √2. Form the equation.",
+      "x² − 6x + 7 = 0", "Add the roots: the square-root terms cancel, giving 6.",
+      "Multiply the roots: (3 + √2)(3 − √2) = 3² − (√2)² = 7.",
+      "Substitute the sum and product into x² − Sx + P = 0."),
+    card("The roots of x² − 4x − 2 = 0 are α and β. Form a monic equation with roots 2α and 2β.",
+      "x² − 8x − 8 = 0", "The old sum is 4 and the old product is −2.",
+      "Doubling both roots doubles their sum to 8, but quadruples their product to −8.",
+      "Use x² − 8x − 8 = 0."));
+
+  const mixed = [[3, 8], [4, 9], [2, 11], [5, 12], [6, 13], [7, 9]].map(([r, s]) =>
+    card(`A rectangle has perimeter ${2 * (r + s)} cm and area ${r * s} cm². Find its two side lengths and explain why swapping them is not a second rectangle.`,
+      `${r} cm and ${s} cm. Swapping them only changes which side is called the length.`,
+      `Let the sides be x and ${r + s} − x: their sum is half the perimeter.`,
+      `The area gives x(${r + s} − x) = ${r * s}. Move all terms to one side to get ${quadratic(1, -r - s, r * s)}.`,
+      `Factor as ${factor(r)}${factor(s)} = 0. Each root gives the other root for the other side.`));
+  for (const [a, h] of [[1, 3], [2, 5], [3, 2], [4, -3], [2, -4], [3, 4]]) {
+    mixed.push(card(`For which value of k does the graph y = ${quadratic(a, -2 * a * h, 0).replace(" = 0", "")} + k touch the x-axis? Give the point of contact.`,
+      `k = ${a * h * h}; contact at (${h}, 0).`,
+      "At an x-intercept, y = 0. Touching without crossing means the quadratic has a repeated root.",
+      `Set Δ = (${-2 * a * h})² − 4(${a})k = 0. This gives k = ${a * h * h}.`,
+      `The repeated root is −b/(2a) = ${h}, so the y-coordinate is 0.`));
+  }
+  mixed.push(
+    card("The equation x² − (k + 2)x + 2k = 0 has roots α and β. Find k if α² + β² = 29.",
+      "k = −5 or 5.", "Vieta gives S = k + 2 and P = 2k.",
+      "Then α² + β² = S² − 2P = (k + 2)² − 4k = k² + 4.",
+      "Set k² + 4 = 29. Both values work: the discriminant is (k − 2)², positive at both."),
+    card("One root of 2x² + kx − 12 = 0 is 2. Find k and the other root.",
+      "k = 2; the other root is −3.", "Substitute x = 2 to get 8 + 2k − 12 = 0, so k = 2.",
+      "The product of the roots is c/a = −6. Divide −6 by the known root 2 to get −3."),
+    card("The roots of x² − 8x + k = 0 differ by 2. Find k and both roots.",
+      "k = 15; roots 3 and 5.", "The sum is 8, so the two roots average 4.",
+      "They are 2 apart, so one is 1 below 4 and the other 1 above 4.",
+      "The product is 3 × 5 = 15, which equals k."),
+    card("Can x² + (k − 1)x + k = 0 have two positive real roots when k = 2? Explain.",
+      "No. There are no real roots.", "Substitute k = 2: x² + x + 2 = 0.",
+      "Compute Δ = 1 − 8 = −7. Check whether roots exist before trying to classify their signs."),
+    card("Solve 6/(x − 1) + 2/x = 4. State the restrictions and give exact answers.",
+      "x = (3 + √7)/2 or (3 − √7)/2; x ≠ 0, 1.",
+      "The denominators cannot be zero, so x ≠ 0 and x ≠ 1.",
+      "Multiply by x(x − 1): 6x + 2(x − 1) = 4x(x − 1). Simplify to 2x² − 6x + 1 = 0.",
+      "The formula gives x = (6 ± √28)/4 = (3 ± √7)/2. Neither value is excluded."),
+    card("For which real values of k does x² − 5x + k = 0 have two distinct positive roots?",
+      "0 < k < 25/4.", "Two distinct real roots require Δ = 25 − 4k > 0, so k < 25/4.",
+      "The sum is 5, which is positive. Both roots must have the same sign for both to be positive, so require product k > 0.",
+      "Combine both restrictions. k = 0 gives a zero root and k = 25/4 gives equal roots."),
+    card("One root of x² − 9x + k = 0 is twice the other. Find k and the roots.",
+      "k = 18; roots 3 and 6.", "Call the smaller multiple r and the other 2r. The sum is r + 2r = 9.",
+      "So r = 3 and 2r = 6. The product 3 × 6 = 18 equals k."),
+    card("A test card claims x² − 4x + 8 = 0 has two real roots because its root sum is 4 and product is 8. Is this correct?",
+      "No. Δ = −16, so there are no real roots.",
+      "The sum and product identities apply to roots, but do not say those roots are real.",
+      "Compute Δ = (−4)² − 4(1)(8) = −16. A negative Δ rules out real roots."),
+    card("If x² − 6x + k = 0 has two real roots α and β with αβ = 2(α + β), find k or explain why this is impossible.",
+      "Impossible over the real numbers.", "The sum is 6, so the condition demands k = αβ = 12.",
+      "At k = 12 the discriminant is 36 − 48 = −12. The proposed roots are not real."),
+    card("A rectangle has perimeter 24 cm. Can it have area 40 cm²? Use a quadratic to justify your answer.",
+      "No.", "Its sides would be x and 12 − x. An area of 40 would require x² − 12x + 40 = 0.",
+      "Δ = 144 − 160 = −16. There is no real side length that satisfies both conditions."));
+
+  return [
+    area("basics", "1. Quadratic basics and solving",
+      "An equation is like a balanced scale: do the same thing to both sides. A quadratic has an x² term. Arrange it as ax² + bx + c = 0, with a not zero. A root is an x that makes the equation true. Factor if you can; otherwise use x = (−b ± √(b² − 4ac))/(2a). The ± means try both signs.",
+      "For x² − 5x + 6 = 0, find two numbers that add to −5 and multiply to 6: −2 and −3. So (x − 2)(x − 3) = 0. One factor must be zero, giving x = 2 or x = 3.", foundations),
+    area("nature", "2. Discriminant and types of roots",
+      "Think of the discriminant Δ = b² − 4ac as a traffic light. Positive means two different real answers; zero means both answers match; negative means no real answers. This works because Δ is the number under the square root in the quadratic formula. If complex answers are requested, use i² = −1 to handle a negative discriminant.",
+      "For x² + 4x + 4 = 0, Δ = 4² − 4 × 1 × 4 = 0. The plus and minus cases match, so x = −2 is a repeated root.", nature),
+    area("parameters", "3. Unknown coefficients and ranges",
+      "Sometimes a letter such as k stands for a number we have not chosen yet. Write Δ using that letter, then use > 0, = 0 or < 0 for the type of roots asked for. At least one real root means Δ ≥ 0. If k also affects the x² coefficient, check that coefficient is not zero.",
+      "For x² + 4x + k = 0 to have two distinct real roots, require 16 − 4k > 0. Add 4k to both sides: 16 > 4k, so k < 4. At k = 4 the roots are equal, so we leave it out.", parameters),
+    area("relations", "4. Sum and product of roots",
+      "You can find what two roots add up to and multiply to without finding the roots. Call them α and β. Expanding a(x − α)(x − β) shows α + β = −b/a and αβ = c/a. Keep the signs, and remember to divide by a. For squares, expand (α + β)² and subtract 2αβ.",
+      "For 2x² − 7x + 3 = 0, the sum is 7/2 and the product is 3/2. Then α² + β² = (7/2)² − 2(3/2) = 37/4.", relations),
+    area("transformed", "5. Build equations from new roots",
+      "To build a quadratic, first find the sum S and product P of the roots you want. Then use x² − Sx + P = 0. This is monic, meaning the x² coefficient is 1. You can multiply the whole equation to clear fractions without changing its roots. For reciprocals, check that neither root is zero.",
+      "If the new roots are 4 and −1, the sum is 3 and the product is −4, so the equation is x² − 3x − 4 = 0. Expanding (x − 4)(x + 1) checks it.", transformed),
+    area("applications", "6. Mixed exam applications",
+      "Read what the question wants before picking a method. In a word problem, name the unknown and write an equation. On a graph, x-intercepts are roots; touching the x-axis means a repeated root. When combining clues, check the discriminant, the signs of the roots, and whether your answers are allowed in the original problem.",
+      "A rectangle has perimeter 18 cm and area 20 cm². If one side is x, the other is 9 − x. Then x(9 − x) = 20, so (x − 4)(x − 5) = 0. The sides are 4 cm and 5 cm.", mixed)
+  ];
+})();

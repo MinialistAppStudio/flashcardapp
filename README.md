@@ -12,12 +12,17 @@ A flash card app with a first-words garden for early readers and a separate Hong
 No login, external images, or build tools needed. Analytics is off by default.
 
 ## Form 4 HKDSE Biology
-Choose **Form 4 HKDSE**, select a chapter, then choose **Study** for spaced-repetition flash cards or **Quiz** for multiple choice or typed answers. Biology progress is tracked separately from Word Garden card progress.
+Choose **Form 4 Biology**, select a chapter, then choose **Study** for spaced-repetition flash cards or **Quiz** for multiple choice or typed answers. Biology progress is tracked separately from Word Garden card progress.
 
 The set has 377 English vocabulary cards across 13 chapters, with original definitions. The [EDB Biology Curriculum and Assessment Guide](https://www.edb.gov.hk/attachment/en/curriculum-development/kla/science-edu/Bio_C_and_A_Guide_updated_e_20151126.pdf) covers Forms 4–6; the chapter selection also draws on [St. Francis Xavier's College's Form 4 teaching plan](https://www.sfxc.edu.hk/docs/courseoutline/BIO_F4.pdf). Schools may teach topics in different years or sequences. This is a Form 4 revision resource, not the full HKDSE syllabus.
 
+## Form 4 HKDSE Mathematics
+Choose **Form 4 Maths** to start with **Chapter 2: Quadratic Equations (II)**. Six plain-language lessons have worked examples, from solving basics to the discriminant, unknown coefficients, root relationships, new equations and mixed applications. Chapter numbering varies by textbook.
+
+The 120 original HKDSE-style cards are not official past-paper questions. Choose one knowledge area or a shuffled mix of all six, flip to see the answer, then expand **Show step-by-step explanation**. The chapter follows the quadratic equations objectives in the [EDB Mathematics Compulsory Part](https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf).
+
 ## Publish on GitHub Pages
-1. Upload `index.html`, `style.css`, `app.js`, `words.js`, `biology.js`, and `analytics.js` to the repository root.
+1. Upload `index.html`, `style.css`, `app.js`, `words.js`, `biology.js`, `maths-questions.js`, `maths.js`, and `analytics.js` to the repository root.
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
 3. Open `https://<your-username>.github.io/flashcardapp/` after Pages finishes deploying.
 
