@@ -9,12 +9,19 @@ A cheerful first-words flash card app for kindergarten and early readers.
 - Earn stars, revisit tricky words, and save progress on the same device.
 - Grown-ups can add custom words and make a backup of the learner's word lists.
 
-No login, tracking, external images, or build tools needed. The app works offline after it has loaded once.
+No login, external images, or build tools needed. Analytics is off by default.
 
 ## Publish on GitHub Pages
-1. Upload `index.html`, `style.css`, `app.js`, and `words.js` to the repository root.
+1. Upload `index.html`, `style.css`, `app.js`, `words.js`, and `analytics.js` to the repository root.
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
 3. Open `https://<your-username>.github.io/flashcardapp/` after Pages finishes deploying.
 
 ## Add or change the picture words
 Edit `words.js`. Each word is `[word, kind, child-friendly clue, example sentence, picture emoji]`. Deck characters are set in `DECK_CHARACTERS`.
+
+## Optional Google Analytics 4
+Leave `data-measurement-id` blank in `index.html` to keep Google Analytics disabled. A numeric property or stream ID is not a web Measurement ID. Find the `G-...` ID under **Admin → Data streams → your Web stream** in Google Analytics.
+
+Before adding the ID, review the privacy requirements for a child-directed site and provide any required notices and verifiable parental consent. The in-app opt-in is a browser preference; it does not verify a parent's identity. In the GA4 property, turn off Enhanced Measurement for the stream and leave Google signals and ads personalization disabled.
+
+Once configured, **My words → Privacy settings for grown-ups** lets a grown-up opt in or turn analytics off for that browser. The app requests the Google tag only after opt-in and sends a page view without query parameters. It does not send custom words, quiz answers, or learning progress. Turning analytics off stops future collection from this app in that browser; it does not erase previously collected data.

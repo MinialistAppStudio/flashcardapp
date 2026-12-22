@@ -125,6 +125,13 @@
       <button id="resetBtn" class="danger">Reset progress</button>
     </div>
     <div id="customList"></div>
+    <details id="analyticsSettings" class="hidden">
+      <summary>Privacy settings for grown-ups</summary>
+      <p>Optional Google Analytics uses cookies and browser and device information to count visits. Word Pals does not send vocabulary, quiz answers, or learning progress to Google. You can turn analytics off here at any time.</p>
+      <p><a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">How Google uses this information</a></p>
+      <button id="analyticsToggle" type="button" class="secondary">Allow Google Analytics</button>
+      <p id="analyticsStatus" role="status">Analytics is off.</p>
+    </details>
   </section>
 </main>
 
@@ -132,5 +139,6 @@
 <div id="toast"></div>
 <script src="words.js"></script>
 <script src="app.js"></script>
+<script src="analytics.js" data-measurement-id="G-Y6RFEWQ360" defer></script>
 </body>
 </html>
