@@ -24,6 +24,8 @@ No login, external images, or build tools needed. Analytics is off by default.
 ## Primary 6 vocabulary builder
 Choose **小六詞彙** and enter a nickname, not a real name. The 15 packs of 100 original cards are intended to extend an existing English vocabulary of roughly 1,500 words. One pack a week is a suggested pace, not a time lock or a guarantee of total vocabulary size.
 
+Study cards, quiz questions and daily reviews open in a pop-up flip card: tap the card or **🔄 翻轉字卡** to turn it over. Quiz cards flip automatically after each answer.
+
 Each pack tests English meanings and sentence usage in one quiz (200 questions), and spelling from English definitions in the other (100 questions). Both best scores must reach 90% to pass and unlock the next pack immediately. The app saves each answer so learners can pause and resume. **查看成績與合格紀錄** shows the best scores and the latest 30 completed attempts. Passes are suitable for informal rewards, not tamper-proof verification or automatic game access.
 
 Revealing a study card or answering a quiz question starts that word's day 1, 3 and 10 reviews, based on the device's calendar. Missed reviews remain due and are combined into one review on the next visit, with future reviews still scheduled. Each nickname's progress is stored only in that browser, without an account or syncing; anyone using the same browser can see or delete it. Clearing site data removes those records, and the general flashcard backup does not include them.

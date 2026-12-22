@@ -121,12 +121,10 @@
     renderRecords(profile);
   }
 
-  function closeActivity(focus = false) {
+  function closeActivity() {
     activity = null;
     ui.Feedback.textContent = "";
-    ui.Activity.hidden = true;
-    ui.Records.open = false;
-    if (focus) ui.Pack.focus();
+    if (ui.Activity.open) ui.Activity.close();
   }
   function chooseProfile(index) {
     if (index !== state.active && !update((next) => { next.active = index; })) {
@@ -179,19 +177,41 @@
     closeActivity();
     renderDashboard();
   });
-  ui.Close.addEventListener("click", () => closeActivity(true));
+  ui.Close.addEventListener("click", () => closeActivity());
+  ui.Dismiss.addEventListener("click", () => closeActivity());
+  ui.Activity.addEventListener("close", () => {
+    activity = null;
+    ui.Feedback.textContent = "";
+    renderDashboard();
+  });
   document.querySelector('nav [data-view="primary6"]').addEventListener("click", renderDashboard);
   window.addEventListener("focus", renderDashboard);
 
+  function setFlip(back) {
+    ui.Card.classList.toggle("flipped", back);
+    ui.Front.inert = back;
+    ui.Back.inert = !back;
+  }
+  function allowFlip(on) {
+    activity.canFlip = on;
+    ui.Card.classList.toggle("can-flip", on);
+    ui.Reveal.hidden = ui.FrontHint.hidden = !on;
+  }
   function showActivity(title, position, total) {
-    ui.Activity.hidden = false;
+    if (!ui.Activity.open) ui.Activity.showModal();
     ui.ActivityTitle.textContent = title;
     ui.ActivityProgress.textContent = `${position} / ${total}`;
     ui.Feedback.textContent = "";
-    ui.Answer.hidden = true;
+    ui.Answer.replaceChildren();
     ui.Prompt.replaceChildren();
-    ui.Previous.hidden = ui.Reveal.hidden = ui.Next.hidden = ui.Quiz.hidden = true;
+    ui.Previous.hidden = ui.Next.hidden = ui.Quiz.hidden = true;
+    setFlip(false);
+    allowFlip(false);
     ui.ActivityTitle.focus();
+  }
+  function showSummary(title, total, text) {
+    showActivity(title, total, total);
+    ui.Prompt.replaceChildren(element("p", text, "zh-Hant"));
   }
   function revealWord([word, definition, gloss, sentence], correctAnswer = false) {
     const example = sentence.replace("____", sentence.startsWith("____") ? word[0].toUpperCase() + word.slice(1) : word);
@@ -203,7 +223,6 @@
       element("p", gloss, "zh-Hant"),
       element("p", example)
     );
-    ui.Answer.hidden = false;
   }
   function renderCard() {
     const { cards, index, mode } = activity;
@@ -211,7 +230,8 @@
     const reviewing = mode === "review";
     showActivity(reviewing ? "每日複習：先回想單字" : packTitle(selected), index + 1, cards.length);
     ui.Prompt.textContent = reviewing ? definition : word;
-    ui.Reveal.hidden = false;
+    revealWord(cards[index]);
+    allowFlip(true);
     ui.Previous.hidden = reviewing || index === 0;
     ui.Next.hidden = reviewing || index === cards.length - 1;
     ui.Next.textContent = reviewing ? "完成這張複習" : "下一張";
@@ -234,16 +254,22 @@
     activity.index--;
     renderCard();
   });
-  ui.Reveal.addEventListener("click", () => {
-    const card = activity.cards[activity.index];
-    if (activity.mode === "study" && !model.studied(current(), card[0])) {
-      if (!update((_, profile) => model.learn(profile, card[0], model.day()))) return;
-      renderDashboard();
+  function flip() {
+    if (!activity?.canFlip) return;
+    const back = !ui.Card.classList.contains("flipped");
+    if (back && activity.mode === "study") {
+      const word = activity.cards[activity.index][0];
+      if (!model.studied(current(), word)) {
+        if (!update((_, profile) => model.learn(profile, word, model.day()))) return;
+        renderDashboard();
+      }
     }
-    revealWord(card);
-    ui.Reveal.hidden = true;
-    if (activity.mode === "review") ui.Next.hidden = false;
-    (ui.Next.hidden ? ui.Close : ui.Next).focus();
+    setFlip(back);
+    if (back && activity.mode === "review") ui.Next.hidden = false;
+  }
+  ui.Reveal.addEventListener("click", flip);
+  ui.Card.addEventListener("click", (event) => {
+    if (!event.target.closest("input, button, label, a, select")) flip();
   });
 
   function beginQuiz(direction) {
@@ -320,9 +346,11 @@
     ui.Quiz.hidden = true;
     ui.Next.hidden = false;
     revealWord(card, true);
+    allowFlip(true);
+    setFlip(true);
     activity.result = result;
     ui.Next.textContent = result ? "查看測驗結果" : "下一題";
-    ui.Feedback.textContent = correct ? "答對了！" : "答錯了，請看看正確答案。";
+    ui.Feedback.textContent = correct ? "🎉 答對了！" : "答錯了，請看看卡背的正確答案。";
     renderDashboard();
     ui.Next.focus();
   });
@@ -335,10 +363,9 @@
       }
       const { pack, direction, score, total } = activity.result;
       const cleared = model.passed(current().packs[pack], packs[pack].words.length);
-      showActivity("本次測驗結果", total, total);
-      ui.Feedback.textContent = `${directions[direction]}：${score}/${total}（${percent(score, total)}）。` +
+      showSummary("本次測驗結果", total, `${directions[direction]}：${score}/${total}（${percent(score, total)}）。` +
         (cleared ? (pack === packs.length - 1 ? "恭喜，最後一組也已合格！" : "本組已合格，下一組已解鎖！")
-          : model.earnedPass(score, total) ? "本項已達 90%，兩項達標才算合格。" : "本次未達 90%，可再練習和重試。");
+          : model.earnedPass(score, total) ? "本項已達 90%，兩項達標才算合格。" : "本次未達 90%，可再練習和重試。"));
       ui.Records.open = true;
       return;
     }
@@ -348,8 +375,7 @@
       renderDashboard();
       if (activity.index + 1 === activity.cards.length) {
         const total = activity.cards.length;
-        showActivity("每日複習完成", total, total);
-        ui.Feedback.textContent = `已複習 ${total} 個單字。`;
+        showSummary("每日複習完成", total, `🎉 已複習 ${total} 個單字。`);
         return;
       }
     }

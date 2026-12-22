@@ -173,9 +173,27 @@ input, select, textarea { border: 2px solid #eadff0; border-radius: 16px; min-he
 input[type="checkbox"] { accent-color: #8164ce; min-height: auto; width: 18px; height: 18px; vertical-align: middle; }
 .toolbar label { font-weight: 650; }
 #primary6 [hidden] { display: none; }
-.p6-activity { background: var(--card); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem; }
-.p6-activity h3 { margin-top: 0; }
-#p6Prompt { font-size: 1.25rem; font-weight: 650; margin: .75rem 0; }
+.p6-modal { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: none; border-radius: 24px; padding: 1rem 1.1rem; background: var(--bg); color: var(--fg); box-shadow: 0 20px 60px rgba(30, 20, 70, .35); }
+.p6-modal::backdrop { background: rgba(40, 30, 80, .55); }
+.p6-modal[open] { animation: p6-pop .25s ease-out; }
+@keyframes p6-pop { from { opacity: 0; transform: scale(.85); } }
+.p6-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
+.p6-modal-head h3 { margin: 0; }
+.p6-modal-head p { margin: .2rem 0 .6rem; }
+.icon-close { background: var(--card); color: var(--fg); border-radius: 50%; width: 40px; height: 40px; padding: 0; flex: 0 0 auto; }
+.p6-flip { perspective: 1200px; }
+.p6-flip-inner { display: grid; transition: transform .5s; transform-style: preserve-3d; }
+.p6-flip-inner.flipped { transform: rotateY(180deg); }
+.p6-flip-inner.can-flip { cursor: pointer; }
+.p6-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem; min-height: 230px; display: flex; flex-direction: column; justify-content: center; }
+.p6-front { border-top: 6px solid var(--primary); }
+.p6-back { transform: rotateY(180deg); border-top: 6px solid var(--good); }
+.p6-tap { text-align: center; font-size: .85rem; margin: .8rem 0 0; }
+.p6-modal-actions { justify-content: center; margin: .6rem 0 0; }
+@media (prefers-reduced-motion: reduce) { .p6-flip-inner, .p6-modal[open] { transition: none; animation: none; } }
+#p6Prompt { font-size: 1.35rem; font-weight: 650; margin: .25rem 0 .75rem; text-align: center; }
+#p6Answer { text-align: center; }
+#p6Answer strong { font-size: 1.5rem; }
 #p6Answer p { margin: .45rem 0; }
 #p6Choices label { display: flex; align-items: baseline; gap: .6rem; padding: .35rem 0; }
 #p6Choices input { flex: 0 0 auto; }
@@ -217,3 +235,4 @@ footer { font-weight: 650; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
+#p6ActivityTitle:focus { outline: none; }

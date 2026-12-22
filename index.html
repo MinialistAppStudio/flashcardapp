@@ -82,27 +82,42 @@
         <button id="p6Forward" type="button" class="secondary"></button>
         <button id="p6Reverse" type="button" class="secondary"></button>
       </div>
-      <article id="p6Activity" class="p6-activity" hidden>
-        <h3 id="p6ActivityTitle" tabindex="-1"></h3>
-        <p id="p6ActivityProgress" class="muted"></p>
-        <div id="p6Prompt" lang="en"></div>
-        <div id="p6Answer" lang="en" hidden></div>
-        <form id="p6Quiz" hidden>
-          <div id="p6Choices"></div>
-          <div id="p6Writing" class="toolbar">
-            <label for="p6Typed" id="p6TypedLabel">英文單字</label>
-            <input id="p6Typed" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <dialog id="p6Activity" class="p6-modal" aria-labelledby="p6ActivityTitle">
+        <div class="p6-modal-head">
+          <div>
+            <h3 id="p6ActivityTitle" tabindex="-1"></h3>
+            <p id="p6ActivityProgress" class="muted"></p>
           </div>
-          <button type="submit">確認答案</button>
-        </form>
+          <button id="p6Dismiss" type="button" class="icon-close" aria-label="關閉字卡">✕</button>
+        </div>
+        <div class="p6-flip">
+          <div id="p6Card" class="p6-flip-inner">
+            <div id="p6Front" class="p6-face p6-front">
+              <div id="p6Prompt" lang="en"></div>
+              <form id="p6Quiz" hidden>
+                <div id="p6Choices"></div>
+                <div id="p6Writing" class="toolbar">
+                  <label for="p6Typed" id="p6TypedLabel">英文單字</label>
+                  <input id="p6Typed" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false">
+                </div>
+                <button type="submit">確認答案</button>
+              </form>
+              <p id="p6FrontHint" class="muted p6-tap" hidden>點擊字卡翻面 👆</p>
+            </div>
+            <div id="p6Back" class="p6-face p6-back">
+              <div id="p6Answer" lang="en"></div>
+              <p class="muted p6-tap">點擊字卡翻回正面 👆</p>
+            </div>
+          </div>
+        </div>
         <p id="p6Feedback" role="status"></p>
-        <div class="toolbar">
+        <div class="toolbar p6-modal-actions">
           <button id="p6Previous" type="button" class="secondary" hidden>上一張</button>
-          <button id="p6Reveal" type="button" aria-controls="p6Answer" hidden>翻開字卡</button>
+          <button id="p6Reveal" type="button" class="secondary" hidden>🔄 翻轉字卡</button>
           <button id="p6Next" type="button" hidden>下一張</button>
           <button id="p6Close" type="button" class="secondary">返回單字組</button>
         </div>
-      </article>
+      </dialog>
       <details id="p6Records">
         <summary>查看成績與合格紀錄</summary>
         <p class="muted">進度與合格紀錄以此瀏覽器內的成績為準；不是正式證書，也不會自動解鎖其他遊戲。</p>
