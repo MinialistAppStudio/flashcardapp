@@ -6,6 +6,30 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const DECK_NAMES_ZH = {
+    "Animal Friends": "動物朋友", "Colors & Shapes": "顏色與形狀",
+    "Yummy Food": "美味食物", "My Little World": "我的小天地"
+  };
+  const BIOLOGY_CHAPTERS_ZH = {
+    "Molecules of life": "生命分子",
+    "Cell structure and organisation": "細胞的結構與組織",
+    "Movement across cell membranes": "物質進出細胞膜",
+    "Enzymes and metabolism": "酶與新陳代謝",
+    "Cellular respiration": "細胞呼吸",
+    "Human nutrition and digestion": "人體營養與消化",
+    "Human gas exchange": "人體氣體交換",
+    "Human transport and circulation": "人體運輸與循環",
+    "Photosynthesis and plant nutrition": "光合作用與植物營養",
+    "Plant transport, transpiration and support": "植物運輸、蒸騰與支持",
+    "Cell cycle, mitosis and meiosis": "細胞週期、有絲分裂與減數分裂",
+    "Reproduction in flowering plants": "開花植物的繁殖",
+    "Practical skills and data interpretation": "實驗技巧與數據分析"
+  };
+  const localizedDeckName = (name) => BIOLOGY_CHAPTERS_ZH[name]
+    ? `${BIOLOGY_CHAPTERS_ZH[name]}｜${name}`
+    : DECK_NAMES_ZH[name] || name;
+  const bilingual = (english, chinese, className = "translation") =>
+    `<span lang="en">${esc(english)}</span>${chinese ? `<span class="${className}" lang="zh-Hant">${esc(chinese)}</span>` : ""}`;
   const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const today = () => new Date().toDateString();
 
@@ -29,11 +53,14 @@
   function cardsOf(deck) {
     if (dseMode) {
       return (BIOLOGY_CHAPTERS[deck] || []).map(([word, def]) => ({
-        id: `hkdse-biology::${deck}::${word}`, word, def
+        id: `hkdse-biology::${deck}::${word}`, word, def,
+        wordZh: BIOLOGY_CHINESE[word]?.term || "",
+        defZh: BIOLOGY_CHINESE[word]?.definition || ""
       }));
     }
-    return (allDecks()[deck] || []).map(([word, pos, def, ex, picture]) => ({
-      id: deck + "::" + word, deck, word, pos, def, ex, picture: picture || DECK_CHARACTERS[deck] || "🌟"
+    return (allDecks()[deck] || []).map(([word, pos, def, ex, picture, wordZh, defZh, exZh, posZh]) => ({
+      id: deck + "::" + word, deck, word, pos, def, ex, wordZh, defZh, exZh, posZh,
+      picture: picture || DECK_CHARACTERS[deck] || "🌟"
     }));
   }
   const prog = (id) => state.progress[id] || { box: 0, due: 0 };
@@ -58,7 +85,7 @@
 
   // ---------- Navigation ----------
   function show(view) {
-    if (view === "home" || view === "dse") {
+    if (view === "home" || view === "dse" || view === "maths") {
       const nextMode = view === "dse";
       if (nextMode !== dseMode) clearQuiz();
       dseMode = nextMode;
@@ -66,9 +93,9 @@
     $$(".view").forEach((v) => v.classList.toggle("active", v.id === view));
     $$("nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
     $$(".dse-context").forEach((heading) => heading.classList.toggle("hidden", !dseMode));
-    $('nav [data-view="study"]').textContent = dseMode ? "Biology study" : "🃏 Play & learn";
-    $('nav [data-view="quiz"]').textContent = dseMode ? "Biology quiz" : "🎈 Word game";
-    $("#startQuiz").textContent = dseMode ? "Start quiz" : "Let's play! 🎉";
+    $('nav [data-view="study"]').textContent = dseMode ? "🃏 生物字卡" : "🃏 學習字卡";
+    $('nav [data-view="quiz"]').textContent = dseMode ? "🎈 生物小測" : "🎈 單字遊戲";
+    $("#startQuiz").textContent = "開始遊戲 🎉";
     if (view === "home" || view === "dse") renderHome();
     if (view === "manage") renderManage();
     if (view === "study") startStudy();
@@ -80,10 +107,10 @@
     const names = dseMode ? Object.keys(BIOLOGY_CHAPTERS) : customAndStarterNames;
     for (const sel of [$("#studyDeck"), $("#quizDeck")]) {
       const cur = sel.value;
-      sel.innerHTML = names.map((n) => `<option>${esc(n)}</option>`).join("");
+      sel.innerHTML = names.map((n) => `<option value="${esc(n)}">${esc(localizedDeckName(n))}</option>`).join("");
       if (names.includes(cur)) sel.value = cur;
     }
-    $("#deckNames").innerHTML = customAndStarterNames.map((n) => `<option value="${esc(n)}">`).join("");
+    $("#deckNames").innerHTML = customAndStarterNames.map((n) => `<option value="${esc(n)}" label="${esc(localizedDeckName(n))}">`).join("");
   }
 
   // ---------- Home ----------
@@ -93,7 +120,7 @@
     if (dseMode) {
       const chapters = Object.values(decks);
       const total = chapters.reduce((sum, cards) => sum + cards.length, 0);
-      $("#dseCount").textContent = `${total} vocabulary cards across ${chapters.length} chapters`;
+      $("#dseCount").textContent = `${chapters.length} 個課題，共 ${total} 張中英雙語詞彙字卡`;
     }
     $(dseMode ? "#dseDeckList" : "#deckList").innerHTML = Object.keys(decks).map((name) => {
       const cards = cardsOf(name);
@@ -101,11 +128,11 @@
       const pct = cards.length ? Math.round((m / cards.length) * 100) : 0;
       return `<div class="deck" data-deck="${esc(name)}">
         ${dseMode ? "" : `<div class="deck-mascot" aria-hidden="true">${esc(DECK_CHARACTERS[name] || "🌟")}</div>`}
-        <h3>${esc(name)}</h3>
-        <div class="muted">${cards.length} ${dseMode ? "terms" : "little words"} · ${due} to practise</div>
+        <h3>${esc(localizedDeckName(name))}</h3>
+        <div class="muted">${cards.length} ${dseMode ? "個詞彙" : "個單字"} · ${due} 個待練習</div>
         <div class="bar"><div style="width:${pct}%"></div></div>
-        <div class="muted">${pct}% learned</div>
-        <div class="row"><button data-act="study">${dseMode ? "Study" : "Play"}</button><button data-act="quiz" class="secondary">${dseMode ? "Quiz" : "Word game"}</button></div>
+        <div class="muted">已學習 ${pct}%</div>
+        <div class="row"><button data-act="study">${dseMode ? "溫習" : "開始玩"}</button><button data-act="quiz" class="secondary">${dseMode ? "小測" : "單字遊戲"}</button></div>
       </div>`;
     }).join("");
   }
@@ -133,10 +160,10 @@
     const done = !current;
     $("#cardArea").classList.toggle("hidden", done);
     $("#studyDone").classList.toggle("hidden", !done);
-    $("#studyInfo").textContent = done ? "" : `${queue.length + 1} card(s) left in this session`;
+    $("#studyInfo").textContent = done ? "" : `本節還有 ${queue.length + 1} 張字卡`;
     if (done) return;
-    const front = `<div class="box">⭐ ${prog(current.id).box}</div>${pictureMarkup(current, "picture")}<div class="word">${esc(current.word)}</div>${current.pos ? `<div class="pos">${esc(current.pos)}</div>` : ""}`;
-    const back = `<div class="def">${esc(current.def)}</div>${current.ex ? `<div class="ex">“${esc(current.ex)}”</div>` : ""}`;
+    const front = `<div class="box">⭐ ${prog(current.id).box}</div>${pictureMarkup(current, "picture")}<div class="word" lang="en">${esc(current.word)}</div>${current.wordZh ? `<div class="word-zh" lang="zh-Hant">${esc(current.wordZh)}</div>` : ""}${current.pos ? `<div class="pos">${bilingual(current.pos, current.posZh)}</div>` : ""}`;
+    const back = `<div class="def">${bilingual(current.def, current.defZh)}</div>${current.ex ? `<div class="ex">${bilingual(`“${current.ex}”`, current.exZh ? `「${current.exZh}」` : "")}</div>` : ""}`;
     const rev = $("#reverse").checked;
     setTimeout(() => {
       $("#cardFront").innerHTML = rev ? back : front;
@@ -155,14 +182,14 @@
   }
   function speak(text) {
     if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-      toast("This device can't read words aloud. Ask a grown-up for help.");
+      toast("此裝置無法朗讀單字，請找家長協助。");
       return;
     }
 
     const speaker = window.speechSynthesis;
     const voices = speaker.getVoices();
     if (!voices.length) {
-      toast("No reading voice is available. Turn on a text-to-speech voice in device settings.");
+      toast("找不到可用的語音。請在裝置設定中啟用文字轉語音。");
       return;
     }
 
@@ -171,14 +198,14 @@
     utterance.voice = voice;
     utterance.lang = voice.lang || "en-US";
     utterance.rate = 0.82;
-    utterance.onstart = () => toast(`Listen: ${text}`);
+    utterance.onstart = () => toast(`正在朗讀：${text}`);
     utterance.onerror = (event) => {
       if (event.error === "voice-unavailable") {
-        toast("This reading voice is unavailable. Choose another voice in device settings.");
+        toast("此語音目前無法使用，請在裝置設定中選擇其他語音。");
       } else if (event.error === "not-allowed") {
-        toast("Allow sound in your browser settings, then tap Hear the word again.");
+        toast("請在瀏覽器設定中允許播放聲音，再按一次「聆聽單字」。");
       } else if (event.error !== "canceled" && event.error !== "interrupted") {
-        toast("Couldn't play the word. Check your device sound settings and try again.");
+        toast("無法播放單字。請檢查裝置音量後再試。");
       }
     };
 
@@ -212,7 +239,7 @@
   function startQuiz() {
     fillDeckSelects();
     const deck = $("#quizDeck").value, cards = cardsOf(deck);
-    if (cards.length < 4) return toast("A deck needs at least 4 words for a quiz");
+    if (cards.length < 4) return toast("每組字卡至少需要 4 個單字才能進行小測。");
     quiz = { cards: shuffle(cards).slice(0, 10), i: 0, score: 0, type: $("#quizType").value, pool: cards, wrong: [] };
     $("#quizResult").classList.add("hidden"); $("#quizBox").classList.remove("hidden");
     renderQ();
@@ -221,14 +248,14 @@
     const q = quiz.cards[quiz.i];
     quiz.answered = false;
     $("#quizProgress").style.width = (quiz.i / quiz.cards.length) * 100 + "%";
-    $("#quizCount").textContent = `Word ${quiz.i + 1} of ${quiz.cards.length} · Stars ${quiz.score}`;
+    $("#quizCount").textContent = `第 ${quiz.i + 1} 題／共 ${quiz.cards.length} 題 · 星星 ${quiz.score}`;
     $("#quizFeedback").textContent = ""; $("#nextQ").classList.add("hidden");
-    $("#quizQ").innerHTML = `Which word means: <b>${esc(q.def)}</b>?`;
+    $("#quizQ").innerHTML = `哪個英文單字符合以下意思？<div class="quiz-definition">${bilingual(q.def, q.defZh)}</div>`;
     const mc = quiz.type === "mc";
     $("#quizOptions").classList.toggle("hidden", !mc); $("#typeForm").classList.toggle("hidden", mc);
     if (mc) {
       const opts = shuffle([q, ...shuffle(quiz.pool.filter((c) => c.word !== q.word)).slice(0, 3)]);
-      $("#quizOptions").innerHTML = opts.map((o) => `<button data-w="${esc(o.word)}">${pictureMarkup(o)} ${esc(o.word)}</button>`).join("");
+      $("#quizOptions").innerHTML = opts.map((o) => `<button data-w="${esc(o.word)}">${pictureMarkup(o)} <span lang="en">${esc(o.word)}</span>${o.wordZh ? `<span class="translation" lang="zh-Hant">${esc(o.wordZh)}</span>` : ""}</button>`).join("");
     } else {
       $("#typeInput").value = ""; $("#typeInput").disabled = false; $("#typeInput").focus();
     }
@@ -238,7 +265,7 @@
     const q = quiz.cards[quiz.i];
     const ok = given.trim().toLowerCase() === q.word.toLowerCase();
     if (ok) { quiz.score++; addXP(10); } else quiz.wrong.push(q);
-    $("#quizFeedback").innerHTML = ok ? "✅ Correct!" : `❌ The answer is <b>${esc(q.word)}</b>`;
+    $("#quizFeedback").innerHTML = ok ? "✅ 答對了！" : `❌ 正確答案是 <b lang="en">${esc(q.word)}</b>${q.wordZh ? `（${esc(q.wordZh)}）` : ""}`;
     $("#quizFeedback").style.color = ok ? "var(--good)" : "var(--bad)";
     $$("#quizOptions button").forEach((b) => {
       if (b.dataset.w === q.word) b.classList.add("correct");
@@ -251,10 +278,10 @@
     if (++quiz.i < quiz.cards.length) return renderQ();
     $("#quizBox").classList.add("hidden");
     const pct = Math.round((quiz.score / quiz.cards.length) * 100);
-    const msg = pct === 100 ? "🏆 Perfect score!" : pct >= 70 ? "🌟 Well done!" : "💪 Keep practising!";
-    $("#quizResult").innerHTML = `<h2>${msg}</h2><p>You scored <b>${quiz.score}/${quiz.cards.length}</b> (${pct}%)</p>
-      ${quiz.wrong.length ? `<p class="muted">Let's practise: ${quiz.wrong.map((w) => `<b>${esc(w.word)}</b>`).join(", ")}</p>` : ""}
-      <button id="againQuiz">Try again</button>`;
+    const msg = pct === 100 ? "🏆 滿分！" : pct >= 70 ? "🌟 做得好！" : "💪 繼續努力練習！";
+    $("#quizResult").innerHTML = `<h2>${msg}</h2><p>答對 <b>${quiz.score}/${quiz.cards.length}</b> 題（${pct}%）</p>
+      ${quiz.wrong.length ? `<p class="muted">再練習這些單字：${quiz.wrong.map((w) => `<b lang="en">${esc(w.word)}</b>`).join("、")}</p>` : ""}
+      <button id="againQuiz">再試一次</button>`;
     $("#quizResult").classList.remove("hidden");
     $("#againQuiz").onclick = startQuiz;
   }
@@ -265,35 +292,41 @@
   $("#nextQ").addEventListener("click", nextQ);
 
   // ---------- Manage ----------
-  function addWord(deck, word, def, ex = "", pos = "") {
-    deck = deck.trim(); word = word.trim(); def = def.trim();
+  function addWord(deck, word, wordZh, def, defZh, ex = "", exZh = "") {
+    deck = deck.trim(); word = word.trim(); def = def.trim(); defZh = defZh.trim();
     if (!deck || !word || !def) return false;
-    (state.custom[deck] ||= []).push([word, pos, def, ex.trim()]);
+    (state.custom[deck] ||= []).push([word, "", def, ex.trim(), "", wordZh.trim(), defZh, exZh.trim(), ""]);
     return true;
   }
   function renderManage() {
     fillDeckSelects();
     const entries = Object.entries(state.custom);
     $("#customList").innerHTML = entries.length ? entries.map(([deck, words]) =>
-      `<h3>${esc(deck)} <span class="muted">(${words.length})</span></h3>` +
-      words.map((w, i) => `<div class="word-row"><span><b>${esc(w[0])}</b> – ${esc(w[2])}</span><button data-deck="${esc(deck)}" data-i="${i}" title="Delete">✕</button></div>`).join("")
-    ).join("") : `<p class="muted">You haven't added any words yet. Ask a grown-up to add some for you!</p>`;
+      `<h3>${esc(deck)} <span class="muted">（${words.length} 張）</span></h3>` +
+      words.map((w, i) => `<div class="word-row"><span><b lang="en">${esc(w[0])}</b>${w[5] ? `（${esc(w[5])}）` : ""} — ${esc(w[2])}${w[6] ? `｜${esc(w[6])}` : ""}</span><button data-deck="${esc(deck)}" data-i="${i}" title="刪除">✕</button></div>`).join("")
+    ).join("") : `<p class="muted">你還沒有新增字卡，請找家長幫忙新增。</p>`;
   }
   $("#addForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    if (addWord($("#newDeck").value, $("#newWord").value, $("#newDef").value, $("#newEx").value)) {
-      save(); toast("Word added!"); $("#newWord").value = $("#newDef").value = $("#newEx").value = ""; $("#newWord").focus(); renderManage();
+    if (addWord($("#newDeck").value, $("#newWord").value, $("#newWordZh").value, $("#newDef").value, $("#newDefZh").value, $("#newEx").value, $("#newExZh").value)) {
+      save(); toast("已新增單字！"); $("#newWord").value = $("#newWordZh").value = $("#newDef").value = $("#newDefZh").value = $("#newEx").value = $("#newExZh").value = ""; $("#newWord").focus(); renderManage();
     }
   });
   $("#bulkBtn").addEventListener("click", () => {
     const deck = $("#newDeck").value;
-    if (!deck.trim()) return toast("Enter a deck name first");
+    if (!deck.trim()) return toast("請先輸入字卡組名稱。");
     let n = 0;
     for (const line of $("#bulkText").value.split("\n")) {
-      const [w, d, ex] = line.split("|");
-      if (w && d && addWord(deck, w, d, ex)) n++;
+      const fields = line.split("|").map((field) => field.trim());
+      if (fields.length >= 4) {
+        const [word, wordZh, def, defZh, ex = "", exZh = ""] = fields;
+        if (word && def && defZh && addWord(deck, word, wordZh, def, defZh, ex, exZh)) n++;
+      } else {
+        const [word, def, ex] = fields;
+        if (word && def && addWord(deck, word, "", def, "", ex)) n++;
+      }
     }
-    save(); $("#bulkText").value = ""; toast(`Imported ${n} word(s)`); renderManage();
+    save(); $("#bulkText").value = ""; toast(`已匯入 ${n} 個單字`); renderManage();
   });
   $("#customList").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
@@ -310,13 +343,13 @@
     try {
       const data = JSON.parse(await e.target.files[0].text());
       if (typeof data !== "object" || !data.progress) throw 0;
-      state = Object.assign(load(), data); save(); applyTheme(); renderStats(); renderManage(); toast("Data imported!");
-    } catch { toast("Invalid backup file"); }
+      state = Object.assign(load(), data); save(); applyTheme(); renderStats(); renderManage(); toast("資料匯入完成！");
+    } catch { toast("備份檔案無效。"); }
     e.target.value = "";
   });
   $("#resetBtn").addEventListener("click", () => {
-    if (confirm("Reset all learning progress, XP and streak? (Your own words are kept.)")) {
-      state.progress = {}; state.xp = 0; state.streak = 0; state.lastDay = null; save(); renderStats(); toast("Progress reset");
+    if (confirm("確定要重設所有學習進度、星星及連續學習天數嗎？（自訂字卡會保留。）")) {
+      state.progress = {}; state.xp = 0; state.streak = 0; state.lastDay = null; save(); renderStats(); toast("學習進度已重設。");
     }
   });
 

@@ -5,7 +5,7 @@
 }
 body.dark { --bg: #141824; --fg: #e8ebf5; --card: #1f2536; --muted: #9aa3b8; --shadow: 0 6px 20px rgba(0,0,0,.4); }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); min-height: 100vh; display: flex; flex-direction: column; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--fg); min-height: 100vh; display: flex; flex-direction: column; }
 header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: linear-gradient(120deg, var(--primary), var(--primary-2)); color: #fff; flex-wrap: wrap; gap: 8px; }
 header h1 { margin: 0; font-size: 1.4rem; }
 .stats-bar { display: flex; gap: 16px; align-items: center; }
@@ -44,6 +44,11 @@ kbd { font-size: .7rem; opacity: .7; border: 1px solid currentColor; border-radi
 .card-face.front { border-top: 6px solid var(--primary); }
 .card-face.back { transform: rotateY(180deg); border-top: 6px solid var(--good); }
 .card .word { font-size: 2.2rem; font-weight: 700; }
+.card .word-zh { color: #806bb1; font-size: 1.4rem; font-weight: 700; line-height: 1.3; }
+.translation { display: block; margin-top: .35em; font-size: .92em; font-weight: 500; line-height: 1.5; color: #685789; }
+.card .pos .translation { display: inline; margin-left: .35em; }
+.card .def .translation { color: #675a76; }
+.card .ex .translation { color: #557a58; }
 .card .pos { color: var(--muted); font-style: italic; margin-top: 6px; }
 .card .def { font-size: 1.25rem; }
 .card .ex { color: var(--muted); font-style: italic; margin-top: 14px; }
@@ -143,6 +148,10 @@ body.dark .dse-intro h2, body.dark .chapter-grid h3, body.dark .dse-context { co
 .past-paper-map tbody th { white-space: nowrap; }
 .past-paper-map td:last-child { white-space: nowrap; }
 .past-paper-map a { font-weight: 700; }
+.maths-bilingual { display: block; }
+.maths-bilingual + .maths-bilingual { margin-top: .65em; padding-top: .65em; border-top: 1px dashed #d8d1df; }
+.maths-bilingual[lang="zh-Hant"] { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; color: #675a76; }
+.maths-bilingual .maths-equation > math { font-size: 1.06em; }
 .chapter-grid .deck { display: flex; flex-direction: column; }
 .chapter-grid .deck .row { margin-top: auto; padding-top: 10px; }
 .toolbar select { max-width: 100%; }
@@ -178,6 +187,8 @@ body.dark .card-face.back { color: #493b56; }
 .rate .bad, .rate .ok, .rate .good { color: #fff; }
 .hint { font-weight: 650; }
 .question { border: 3px solid #fff; border-radius: 24px; font-size: 1.35rem; }
+.quiz-definition { margin-top: .6em; }
+.options button .translation { margin-top: .2em; }
 .options button { border: 3px solid #efe5f2; border-radius: 18px; font-size: 1.2rem; min-height: 60px; }
 .options button:hover { border-color: #a78be2; }
 .options button.correct, .options button.wrong { border-color: transparent; }

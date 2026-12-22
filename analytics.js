@@ -41,15 +41,15 @@
       gtag("event", "page_view", { send_to: measurementId });
     });
     tag.addEventListener("error", () => {
-      if (allowed) status.textContent = "Analytics is allowed, but Google Analytics could not load.";
+      if (allowed) status.textContent = "已允許分析功能，但無法載入 Google Analytics。";
     });
     document.head.append(tag);
   }
 
   function applyPreference() {
     window[disableKey] = !allowed;
-    toggle.textContent = allowed ? "Turn off Google Analytics" : "Allow Google Analytics";
-    status.textContent = allowed ? "Analytics is allowed on this browser." : "Analytics is off.";
+    toggle.textContent = allowed ? "關閉 Google Analytics" : "允許 Google Analytics";
+    status.textContent = allowed ? "此瀏覽器已啟用分析功能。" : "分析功能已關閉。";
     if (allowed) startAnalytics();
   }
 
@@ -58,7 +58,7 @@
     allowed = localStorage.getItem(preferenceKey) === "allowed";
   } catch {
     applyPreference();
-    status.textContent = "Analytics is off. Browser storage is unavailable.";
+    status.textContent = "分析功能已關閉，無法使用瀏覽器儲存空間。";
     toggle.disabled = true;
     return;
   }
@@ -71,7 +71,7 @@
       try {
         localStorage.removeItem(preferenceKey);
       } catch {
-        status.textContent = "Analytics is off on this page. Clear this site's browser data to remove the saved choice.";
+        status.textContent = "本頁的分析功能已關閉。如要移除已儲存的選擇，請清除此網站的瀏覽資料。";
       }
       return;
     }
@@ -79,7 +79,7 @@
     try {
       localStorage.setItem(preferenceKey, "allowed");
     } catch {
-      status.textContent = "Analytics is off. The browser could not save your choice.";
+      status.textContent = "分析功能已關閉，瀏覽器無法儲存你的選擇。";
       return;
     }
     allowed = true;

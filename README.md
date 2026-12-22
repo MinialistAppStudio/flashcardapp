@@ -1,5 +1,14 @@
 # 🌈 Word Pals
 
+## 繁體中文
+
+Word Pals 現已提供繁體中文介面，並以中英雙語呈現預設學習內容：
+- **英文單字花園**：保留英文目標詞、解釋及例句，並附上繁體中文詞語、解釋和例句。
+- **中四生物**：保留英文生物詞彙和定義，並提供繁體中文術語及解釋。
+- **中四數學**：保留英文 HKDSE 類型題目、答案及解題步驟，並附繁體中文翻譯；數學式維持原樣。
+
+應用程式介面、提示、遊戲操作和家長設定均以繁體中文顯示。自訂字卡可分別輸入英文及中文內容；學習進度仍只儲存在本機裝置。
+
 A flash card app with a first-words garden for early readers and a separate Hong Kong Form 4 Biology revision area.
 
 ## What little learners can do
@@ -26,14 +35,14 @@ Questions use native MathML for exam-style notation, with no external renderer. 
 The **Official HKDSE Maths past papers** section links to HKEAA publication listings for Mathematics (Compulsory Part) from 2016 through 2025, and to the Hong Kong Public Libraries collection for selected papers. Its Paper 1 topic map lists Section B quadratic graphs/transformation question numbers based on [Dsetopia's independent topic index](https://dsetopia.com/maths-cp/paper-1/past-papers). These are related to, but not a complete mapping of, this chapter's discriminant and roots/coefficient topics. The app does not reproduce or host official exam papers.
 
 ## Publish on GitHub Pages
-1. Upload `index.html`, `style.css`, `app.js`, `words.js`, `biology.js`, `maths-questions.js`, `maths-notation.js`, `maths.js`, and `analytics.js` to the repository root.
+1. Upload `index.html`, `style.css`, `app.js`, `words.js`, `biology.js`, `biology-zh.js`, `maths-questions.js`, `maths-notation.js`, `maths.js`, and `analytics.js` to the repository root.
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
 3. Open `https://<your-username>.github.io/flashcardapp/` after Pages finishes deploying.
 
 ## Add or change the picture words
-Edit `words.js`. Each word is `[word, kind, child-friendly clue, example sentence, picture emoji]`. Deck characters are set in `DECK_CHARACTERS`.
+Edit `words.js`. Each built-in word is `[English word, part of speech, English meaning, English example, picture, Chinese word, Chinese meaning, Chinese example, Chinese part of speech]`. Deck characters are set in `DECK_CHARACTERS`.
 
-Biology chapters are in `biology.js`, with a `[term, definition]` pair for each card.
+Biology chapters are in `biology.js`, with a `[term, definition]` pair for each card. `biology-zh.js` provides Traditional Chinese term and definition translations keyed by the exact English term.
 
 ## Optional Google Analytics 4
 Leave `data-measurement-id` blank in `index.html` to keep Google Analytics disabled. A numeric property or stream ID is not a web Measurement ID. Find the `G-...` ID under **Admin → Data streams → your Web stream** in Google Analytics.

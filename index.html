@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Word Pals – First Words and HKDSE Revision</title>
-<meta name="description" content="Practise first words or revise Hong Kong Form 4 Biology and Mathematics with chapter flash cards.">
+<title>Word Pals｜英文單字花園與香港中學文憑試溫習</title>
+<meta name="description" content="以中英雙語字卡學習英文、香港中四生物及數學。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,19 +12,19 @@
 <header>
   <h1>🌈 Word Pals</h1>
   <div class="stats-bar">
-    <span title="Day streak">🔥 <b id="streak">0</b></span>
-    <span title="Stars earned">⭐ <b id="xp">0</b> stars</span>
-    <button id="themeBtn" class="icon-btn" title="Toggle dark mode">🌙</button>
+    <span title="連續學習天數">🔥 <b id="streak">0</b> 天</span>
+    <span title="已獲星星">⭐ <b id="xp">0</b> 顆星</span>
+    <button id="themeBtn" class="icon-btn" title="切換深色模式" aria-label="切換深色模式">🌙</button>
   </div>
 </header>
 
 <nav>
-  <button data-view="home" class="active">🏡 Word Garden</button>
-  <button data-view="dse">Form 4 Biology</button>
-  <button data-view="maths">Form 4 Maths</button>
-  <button data-view="study">🃏 Play & learn</button>
-  <button data-view="quiz">🎈 Word game</button>
-  <button data-view="manage">🖍️ My words</button>
+  <button data-view="home" class="active">🏡 英文單字花園</button>
+  <button data-view="dse">中四生物</button>
+  <button data-view="maths">中四數學</button>
+  <button data-view="study">🃏 學習字卡</button>
+  <button data-view="quiz">🎈 單字遊戲</button>
+  <button data-view="manage">🖍️ 我的字卡</button>
 </nav>
 
 <main>
@@ -32,51 +32,51 @@
   <section id="home" class="view active">
     <div class="welcome">
       <div class="welcome-copy">
-        <p class="eyebrow">A happy place to learn</p>
-        <h2>Let's grow our words!</h2>
-        <p>Pick a little game and learn with your new animal friends.</p>
+        <p class="eyebrow">快樂學習小天地</p>
+        <h2>一起種出更多英文單字吧！</h2>
+        <p>英文單字保留原文，並附上中文意思和例句；快來選個小遊戲，和動物朋友一起學習。</p>
       </div>
-      <div class="friends" aria-label="Your animal friends: bear, frog, fox and panda">
-        <span class="friend bear" title="Benny Bear">🐻</span>
-        <span class="friend frog" title="Freddie Frog">🐸</span>
-        <span class="friend fox" title="Fifi Fox">🦊</span>
-        <span class="friend panda" title="Pip Panda">🐼</span>
+      <div class="friends" aria-label="你的動物朋友：小熊、青蛙、小狐狸和熊貓">
+        <span class="friend bear" title="小熊 Benny">🐻</span>
+        <span class="friend frog" title="小青蛙 Freddie">🐸</span>
+        <span class="friend fox" title="小狐狸 Fifi">🦊</span>
+        <span class="friend panda" title="小熊貓 Pip">🐼</span>
         <span class="sparkle sparkle-one">✨</span><span class="sparkle sparkle-two">⭐</span>
       </div>
     </div>
-    <h2 class="section-title">Pick a word garden 🌼</h2>
+    <h2 class="section-title">選一座單字花園 🌼</h2>
     <div id="deckList" class="deck-grid"></div>
   </section>
 
   <section id="dse" class="view" aria-labelledby="dseTitle">
     <div class="dse-intro">
-      <p class="eyebrow">Hong Kong &middot; Secondary 4</p>
-      <h2 id="dseTitle">HKDSE Biology</h2>
+      <p class="eyebrow">香港 · 中四</p>
+      <h2 id="dseTitle">香港中學文憑試生物</h2>
       <p id="dseCount"></p>
-      <p>Choose a chapter to revise key terms or try a quiz. Chapter order and Form 4 coverage may vary by school.</p>
+      <p>選擇課題溫習英語生物術語、英文定義及對應的繁體中文翻譯，或挑戰小測。各校的課題次序及中四教學範圍可能不同。</p>
     </div>
     <div id="dseDeckList" class="deck-grid chapter-grid"></div>
-    <p class="muted">Curriculum references:
-      <a href="https://www.edb.gov.hk/attachment/en/curriculum-development/kla/science-edu/Bio_C_and_A_Guide_updated_e_20151126.pdf">EDB Biology Curriculum and Assessment Guide</a>
-      and an <a href="https://www.sfxc.edu.hk/docs/courseoutline/BIO_F4.pdf">example Form 4 teaching plan</a>.
+    <p class="muted">課程參考：
+      <a href="https://www.edb.gov.hk/attachment/en/curriculum-development/kla/science-edu/Bio_C_and_A_Guide_updated_e_20151126.pdf">教育局《生物課程及評估指引》（EDB Biology Curriculum and Assessment Guide）</a>
+      及<a href="https://www.sfxc.edu.hk/docs/courseoutline/BIO_F4.pdf">中四教學計劃範例</a>。
     </p>
   </section>
 
   <section id="maths" class="view" aria-labelledby="mathsTitle">
     <div class="dse-intro">
-      <p class="eyebrow">Hong Kong &middot; Form 4 HKDSE Mathematics</p>
-      <h2 id="mathsTitle">Chapter 2: Quadratic Equations (II)</h2>
-      <p>Start with the basics, then try original HKDSE-style questions. Chapter numbering varies by school and textbook.</p>
-      <p><a href="https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf">EDB Mathematics Compulsory Part</a></p>
-      <p><a href="#mathsPastPapers">Find official past papers (2016–2025)</a></p>
+      <p class="eyebrow">香港 · 中四 · HKDSE 數學</p>
+      <h2 id="mathsTitle">第二章：二次方程（二）</h2>
+      <p>先學基本概念，再試做原創 HKDSE 類型題目。題目、答案和解題步驟均保留英文原文，並附繁體中文翻譯，方便理解及練習英文作答。各校和課本的章節編號可能不同。</p>
+      <p><a href="https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf">教育局數學（必修部分）課程（EDB Mathematics Compulsory Part）</a></p>
+      <p><a href="#mathsPastPapers">查看官方歷屆試題（2016–2025）</a></p>
     </div>
-    <h3>Key knowledge areas</h3>
+    <h3>重要知識範疇</h3>
     <div id="mathsLessons"></div>
-    <h3 id="mathsPracticeTitle" tabindex="-1">Practice flashcards</h3>
+    <h3 id="mathsPracticeTitle" tabindex="-1">練習字卡</h3>
     <div class="toolbar">
-      <label for="mathsTopic">Practice set</label>
+      <label for="mathsTopic">練習範圍</label>
       <select id="mathsTopic"></select>
-      <button id="mathsShuffle" type="button" class="secondary">Shuffle set</button>
+      <button id="mathsShuffle" type="button" class="secondary">隨機排序</button>
     </div>
     <article class="maths-card">
       <p id="mathsProgress" class="muted" aria-live="polite"></p>
@@ -84,45 +84,45 @@
         <p id="mathsQuestionNumber"></p>
         <p id="mathsQuestion"></p>
       </div>
-      <button id="mathsFlip" type="button" aria-expanded="false" aria-controls="mathsBack">Flip to answer</button>
+      <button id="mathsFlip" type="button" aria-expanded="false" aria-controls="mathsBack">翻開答案</button>
       <div id="mathsBack" hidden>
-        <p><strong>Answer:</strong> <span id="mathsAnswer"></span></p>
+        <p><strong>答案：</strong> <span id="mathsAnswer"></span></p>
         <details id="mathsExplanation">
-          <summary>Show step-by-step explanation</summary>
+          <summary>顯示逐步解說</summary>
           <ol id="mathsSteps"></ol>
         </details>
       </div>
     </article>
     <div class="actions">
-      <button id="mathsPrevious" type="button" class="secondary">Previous card</button>
-      <button id="mathsNext" type="button">Next card</button>
+      <button id="mathsPrevious" type="button" class="secondary">上一張</button>
+      <button id="mathsNext" type="button">下一張</button>
     </div>
     <section class="dse-intro maths-past-papers" aria-labelledby="mathsPastPapers">
-      <h3 id="mathsPastPapers">Official HKDSE Maths past papers (2016–2025)</h3>
-      <p>For the real exam papers, open the year you want and look for <strong>Mathematics (Compulsory Part)</strong> on the HKEAA publication page. The official sets cover the full syllabus, not just quadratics. Paper 1 has written questions; Paper 2 is multiple choice.</p>
-      <h4>Paper 1 quadratic topic map</h4>
-      <p>These question numbers are a study guide to <em>quadratic graphs and transformations</em>, a related area rather than a direct match for every skill in this chapter. The map follows an <a href="https://dsetopia.com/maths-cp/paper-1/past-papers" target="_blank" rel="noopener noreferrer">independent Paper 1 topic index</a>; use the official year link to inspect the paper. “Not mapped” means that index does not identify a quadratic graph/transform question for that year; it does not rule out a related short question elsewhere in the paper.</p>
+      <h3 id="mathsPastPapers">HKDSE 數學官方歷屆試題（2016–2025）</h3>
+      <p>查看真實試卷時，請在香港考試及評核局（HKEAA）出版資料頁選擇年份，並尋找<strong>數學（必修部分）</strong>。官方試題涵蓋整個課程，不只二次方程。卷一為作答題；卷二為多項選擇題。</p>
+      <h4>卷一二次函數題目索引</h4>
+      <p>以下題號可用來練習<em>二次函數圖像及變換</em>，這是相關範疇，但不一定直接對應本章每項技能。題目分類參考<a href="https://dsetopia.com/maths-cp/paper-1/past-papers" target="_blank" rel="noopener noreferrer">獨立的卷一題型索引</a>；請透過官方年份連結查看試卷。「未列出」表示該索引沒有在該年度標示二次函數圖像／變換題，並不代表整份試卷沒有相關短題。</p>
       <div class="table-scroll">
         <table class="past-paper-map">
-          <caption>HKDSE Mathematics Compulsory Part, Paper 1</caption>
+          <caption>HKDSE 數學必修部分 · 卷一</caption>
           <thead>
-            <tr><th scope="col">Year</th><th scope="col">Quadratic topic reference</th><th scope="col">Official paper</th></tr>
+            <tr><th scope="col">年份</th><th scope="col">二次函數題目</th><th scope="col">官方試題</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">2016</th><td>Section B, Q18 — quadratic graphs and transformations</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2016.html">HKEAA 2016</a></td></tr>
-            <tr><th scope="row">2017</th><td>Section B, Q18 — quadratic graphs and transformations</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2017.html">HKEAA 2017</a></td></tr>
-            <tr><th scope="row">2018</th><td>Section B, Q18 — quadratic graphs and transformations</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2018.html">HKEAA 2018</a></td></tr>
-            <tr><th scope="row">2019</th><td>Not mapped in the cited topic index</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2019.html">HKEAA 2019</a></td></tr>
-            <tr><th scope="row">2020</th><td>Section B, Q17 — quadratic graphs and transformations</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2020.html">HKEAA 2020</a></td></tr>
-            <tr><th scope="row">2021</th><td>Section B, Q19 — quadratic graphs and transformations</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2021.html">HKEAA 2021</a></td></tr>
-            <tr><th scope="row">2022</th><td>Section B, Q16 — quadratic graphs and transformations</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2022.html">HKEAA 2022</a></td></tr>
-            <tr><th scope="row">2023</th><td>Not mapped in the cited topic index</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2023.html">HKEAA 2023</a></td></tr>
-            <tr><th scope="row">2024</th><td>Section B, Q19 — quadratic graphs and transformations</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2024.html">HKEAA 2024</a></td></tr>
-            <tr><th scope="row">2025</th><td>Section B, Q18 — quadratic graphs and transformations</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2025.html">HKEAA 2025</a></td></tr>
+            <tr><th scope="row">2016</th><td>乙部第18題 — 二次函數圖像及變換</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2016.html">HKEAA 2016</a></td></tr>
+            <tr><th scope="row">2017</th><td>乙部第18題 — 二次函數圖像及變換</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2017.html">HKEAA 2017</a></td></tr>
+            <tr><th scope="row">2018</th><td>乙部第18題 — 二次函數圖像及變換</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2018.html">HKEAA 2018</a></td></tr>
+            <tr><th scope="row">2019</th><td>未列於參考題型索引</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2019.html">HKEAA 2019</a></td></tr>
+            <tr><th scope="row">2020</th><td>乙部第17題 — 二次函數圖像及變換</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2020.html">HKEAA 2020</a></td></tr>
+            <tr><th scope="row">2021</th><td>乙部第19題 — 二次函數圖像及變換</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2021.html">HKEAA 2021</a></td></tr>
+            <tr><th scope="row">2022</th><td>乙部第16題 — 二次函數圖像及變換</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2022.html">HKEAA 2022</a></td></tr>
+            <tr><th scope="row">2023</th><td>未列於參考題型索引</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2023.html">HKEAA 2023</a></td></tr>
+            <tr><th scope="row">2024</th><td>乙部第19題 — 二次函數圖像及變換</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2024.html">HKEAA 2024</a></td></tr>
+            <tr><th scope="row">2025</th><td>乙部第18題 — 二次函數圖像及變換</td><td><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2025.html">HKEAA 2025</a></td></tr>
           </tbody>
         </table>
       </div>
-      <ul class="past-paper-years" aria-label="Official HKEAA publications by year">
+      <ul class="past-paper-years" aria-label="香港考試及評核局歷年出版資料">
         <li><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2025.html">2025</a></li>
         <li><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2024.html">2024</a></li>
         <li><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2023.html">2023</a></li>
@@ -134,17 +134,17 @@
         <li><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2017.html">2017</a></li>
         <li><a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/2016.html">2016</a></li>
       </ul>
-      <p>These are publication listings, not free PDF downloads. For purchase information or marking schemes, see the <a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/">HKEAA publications index</a>. For library access to selected papers, check the <a href="https://sls.hkpl.gov.hk/digital-collection/en/collection_hkcee-and-hkale-papers-collection.html">Hong Kong Public Libraries HKEAA collection</a>.</p>
+      <p>以上為出版資料頁，並非免費 PDF 下載。如需購買試題或查閱評卷參考，請瀏覽<a href="https://www.hkeaa.edu.hk/en/Resources/publications/list_of_publications/hkdse_erqp_pub/">HKEAA 出版目錄</a>。部分試題可於<a href="https://sls.hkpl.gov.hk/digital-collection/en/collection_hkcee-and-hkale-papers-collection.html">香港公共圖書館考試試題館藏</a>查閱。</p>
     </section>
   </section>
 
   <!-- STUDY -->
   <section id="study" class="view">
-    <h2 class="dse-context hidden">Form 4 Biology flash cards</h2>
+    <h2 class="dse-context hidden">中四生物字卡</h2>
     <div class="toolbar">
-      <select id="studyDeck" aria-label="Study deck or chapter"></select>
-      <label><input type="checkbox" id="dueOnly" checked> Words to practise</label>
-      <label><input type="checkbox" id="reverse"> Show the clue first</label>
+      <select id="studyDeck" aria-label="選擇字卡或課題"></select>
+      <label><input type="checkbox" id="dueOnly" checked> 只練習待複習內容</label>
+      <label><input type="checkbox" id="reverse"> 先看提示</label>
     </div>
     <p id="studyInfo" class="muted"></p>
     <div id="cardArea">
@@ -154,33 +154,33 @@
           <div class="card-face back" id="cardBack"></div>
         </div>
       </div>
-      <p class="muted hint">Tap your card to turn it over!</p>
+      <p class="muted hint">點擊字卡即可翻面！</p>
       <div class="actions">
-        <button id="speakBtn" class="secondary" type="button" aria-label="Hear this word spoken aloud">🔊 Hear the word</button>
+        <button id="speakBtn" class="secondary" type="button" aria-label="聆聽英文單字發音">🔊 聆聽單字</button>
       </div>
       <div class="actions rate" id="rateBtns">
-        <button class="bad" data-rate="0">🐣 Try again</button>
-        <button class="ok" data-rate="1">🙂 I know it</button>
-        <button class="good" data-rate="2">🌟 Easy!</button>
+        <button class="bad" data-rate="0">🐣 再試一次</button>
+        <button class="ok" data-rate="1">🙂 我懂了</button>
+        <button class="good" data-rate="2">🌟 很簡單！</button>
       </div>
     </div>
     <div id="studyDone" class="done hidden">
-      <h2>🎉 Great job!</h2>
-      <p>You learned all your words for now. Hooray!</p>
-      <button id="studyAll">Play with the words again</button>
+      <h2>🎉 做得好！</h2>
+      <p>暫時完成所有單字了，太棒了！</p>
+      <button id="studyAll">再玩一次</button>
     </div>
   </section>
 
   <!-- QUIZ -->
   <section id="quiz" class="view">
-    <h2 class="dse-context hidden">Form 4 Biology quiz</h2>
+    <h2 class="dse-context hidden">中四生物小測</h2>
     <div class="toolbar">
-      <select id="quizDeck" aria-label="Quiz deck or chapter"></select>
-      <select id="quizType" aria-label="Choose a word game">
-        <option value="mc">Pick the word</option>
-        <option value="type">Type the word</option>
+      <select id="quizDeck" aria-label="選擇測驗字卡或課題"></select>
+      <select id="quizType" aria-label="選擇單字遊戲">
+        <option value="mc">選出單字</option>
+        <option value="type">輸入英文單字</option>
       </select>
-      <button id="startQuiz">Let's play! 🎉</button>
+      <button id="startQuiz">開始遊戲 🎉</button>
     </div>
     <div id="quizBox" class="hidden">
       <div class="progress"><div id="quizProgress"></div></div>
@@ -188,51 +188,55 @@
       <div class="question" id="quizQ"></div>
       <div id="quizOptions" class="options"></div>
       <form id="typeForm" class="hidden">
-        <input id="typeInput" autocomplete="off" placeholder="Type the word…">
-        <button type="submit">Check</button>
+        <input id="typeInput" autocomplete="off" placeholder="輸入英文單字…">
+        <button type="submit">確認</button>
       </form>
       <p id="quizFeedback" class="feedback"></p>
-      <button id="nextQ" class="hidden">Next ➜</button>
+      <button id="nextQ" class="hidden">下一題 ➜</button>
     </div>
     <div id="quizResult" class="done hidden"></div>
   </section>
 
   <!-- MANAGE -->
   <section id="manage" class="view">
-    <h2>Create your own deck</h2>
+    <h2>建立自己的字卡</h2>
     <form id="addForm" class="add-form">
-      <input id="newDeck" list="deckNames" placeholder="Deck name (e.g. Science Unit 3)" required>
+      <input id="newDeck" list="deckNames" placeholder="字卡組名稱（例如：科學第三單元）" required>
       <datalist id="deckNames"></datalist>
-      <input id="newWord" placeholder="Word" required>
-      <input id="newDef" placeholder="Meaning / definition" required>
-      <input id="newEx" placeholder="Example sentence (optional)">
-      <button type="submit">➕ Add word</button>
+      <input id="newWord" placeholder="英文單字" required>
+      <input id="newWordZh" placeholder="中文詞語／詞彙（選填）">
+      <input id="newDef" placeholder="English meaning / definition" required>
+      <input id="newDefZh" placeholder="中文意思／解釋" required>
+      <input id="newEx" placeholder="English example (optional)">
+      <input id="newExZh" placeholder="中文例句（選填）">
+      <button type="submit">➕ 新增單字</button>
     </form>
     <details>
-      <summary>📋 Add lots of words (one per line: <code>word | meaning | example</code>)</summary>
-      <textarea id="bulkText" rows="6" placeholder="abundant | existing in large quantities | Fruit is abundant in summer."></textarea>
-      <button id="bulkBtn">Import into deck above</button>
+      <summary>📋 批量新增單字（每行格式：<code>英文單字 | 中文詞語 | English meaning | 中文意思 | English example | 中文例句</code>）</summary>
+      <textarea id="bulkText" rows="6" placeholder="abundant | 大量的 | existing in large quantities | 大量存在的 | Fruit is abundant in summer. | 夏天水果很豐富。"></textarea>
+      <button id="bulkBtn">匯入以上字卡組</button>
     </details>
     <div class="toolbar">
-      <button id="exportBtn" class="secondary">⬇️ Export my data</button>
-      <label class="secondary file-btn">⬆️ Import data<input type="file" id="importFile" accept=".json" hidden></label>
-      <button id="resetBtn" class="danger">Reset progress</button>
+      <button id="exportBtn" class="secondary">⬇️ 匯出我的資料</button>
+      <label class="secondary file-btn">⬆️ 匯入資料<input type="file" id="importFile" accept=".json" hidden></label>
+      <button id="resetBtn" class="danger">重設學習進度</button>
     </div>
     <div id="customList"></div>
     <details id="analyticsSettings" class="hidden">
-      <summary>Privacy settings for grown-ups</summary>
-      <p>Optional Google Analytics uses cookies and browser and device information to count visits. Word Pals does not send vocabulary, quiz answers, or learning progress to Google. You can turn analytics off here at any time.</p>
-      <p><a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">How Google uses this information</a></p>
-      <button id="analyticsToggle" type="button" class="secondary">Allow Google Analytics</button>
-      <p id="analyticsStatus" role="status">Analytics is off.</p>
+      <summary>家長隱私設定</summary>
+      <p>選擇使用 Google Analytics 後，它會透過 Cookie 及瀏覽器／裝置資訊統計瀏覽次數。Word Pals 不會向 Google 傳送單字、測驗答案或學習進度。你可以隨時在此關閉分析功能。</p>
+      <p><a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">Google 如何使用這些資訊</a></p>
+      <button id="analyticsToggle" type="button" class="secondary">允許 Google Analytics</button>
+      <p id="analyticsStatus" role="status">分析功能已關閉。</p>
     </details>
   </section>
 </main>
 
-<footer>Made with ❤️ for learners · Your progress stays on this device</footer>
+<footer>用 ❤️ 為學習者製作 · 學習進度只保存在這部裝置</footer>
 <div id="toast"></div>
 <script src="words.js"></script>
 <script src="biology.js"></script>
+<script src="biology-zh.js"></script>
 <script src="app.js"></script>
 <script src="maths-questions.js"></script>
 <script src="maths-notation.js"></script>

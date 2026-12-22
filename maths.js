@@ -30,17 +30,39 @@
   function showAnswer(visible) {
     back.hidden = !visible;
     explanation.open = false;
-    flip.textContent = visible ? "Back to question" : "Flip to answer";
+    flip.textContent = visible ? "返回題目" : "翻開答案";
     flip.setAttribute("aria-expanded", String(visible));
+  }
+
+  function renderBilingual(target, english, chinese) {
+    const englishNode = document.createElement("span");
+    englishNode.className = "maths-bilingual";
+    englishNode.lang = "en";
+    renderMathsText(englishNode, english);
+    const nodes = [englishNode];
+    if (chinese) {
+      const chineseNode = document.createElement("span");
+      chineseNode.className = "maths-bilingual";
+      chineseNode.lang = "zh-Hant";
+      renderMathsText(chineseNode, chinese);
+      nodes.push(chineseNode);
+    }
+    target.replaceChildren(...nodes);
   }
 
   function renderCard() {
     const { question, answer, steps, area } = deck[index];
-    $("#mathsProgress").textContent = `Card ${index + 1} of ${deck.length} · ${area}`;
+    const areaName = MATHS_AREAS.find((item) => item.title === area);
+    $("#mathsProgress").textContent = `第 ${index + 1} 張／共 ${deck.length} 張 · ${areaName?.titleZh ? `${areaName.titleZh}｜${area}` : area}`;
     $("#mathsQuestionNumber").textContent = `${index + 1}.`;
-    renderMathsText($("#mathsQuestion"), question);
-    renderMathsText($("#mathsAnswer"), answer);
-    $("#mathsSteps").replaceChildren(...steps.map((step) => renderMathsText(document.createElement("li"), step)));
+    const card = deck[index];
+    renderBilingual($("#mathsQuestion"), question, card.questionZh);
+    renderBilingual($("#mathsAnswer"), answer, card.answerZh);
+    $("#mathsSteps").replaceChildren(...steps.map((step, i) => {
+      const item = document.createElement("li");
+      renderBilingual(item, step, card.stepsZh?.[i]);
+      return item;
+    }));
     previous.disabled = index === 0;
     next.disabled = index === deck.length - 1;
     showAnswer(false);
@@ -60,13 +82,17 @@
   }
 
   const total = MATHS_AREAS.reduce((sum, area) => sum + area.cards.length, 0);
-  topic.add(new Option(`Mixed practice (${total} cards)`, "mixed"));
+  topic.add(new Option(`混合練習（${total} 張）`, "mixed"));
   for (const area of MATHS_AREAS) {
-    topic.add(new Option(`${area.title} (${area.cards.length})`, area.id));
+    topic.add(new Option(`${area.titleZh ? `${area.titleZh}｜${area.title}` : area.title}（${area.cards.length} 張）`, area.id));
     const lesson = document.createElement("details");
-    const example = renderMathsText(document.createElement("p"), area.example);
-    example.prepend(textElement("strong", "Worked example: "));
-    const practise = textElement("button", `Practise this area (${area.cards.length})`);
+    const summary = textElement("summary", area.titleZh ? `${area.titleZh}｜${area.title}` : area.title);
+    const lessonText = document.createElement("p");
+    renderBilingual(lessonText, area.lesson, area.lessonZh);
+    const example = document.createElement("p");
+    renderBilingual(example, area.example, area.exampleZh);
+    example.prepend(textElement("strong", "例題："));
+    const practise = textElement("button", `練習此範疇（${area.cards.length} 張）`);
     practise.type = "button";
     practise.className = "secondary";
     practise.addEventListener("click", () => {
@@ -74,7 +100,7 @@
       start();
       $("#mathsPracticeTitle").focus();
     });
-    lesson.append(textElement("summary", area.title), renderMathsText(document.createElement("p"), area.lesson), example, practise);
+    lesson.append(summary, lessonText, example, practise);
     $("#mathsLessons").append(lesson);
   }
   topic.addEventListener("change", () => start());
