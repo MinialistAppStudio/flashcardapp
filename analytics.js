@@ -9,39 +9,62 @@
   const toggle = document.querySelector("#analyticsToggle");
   const status = document.querySelector("#analyticsStatus");
   let allowed = false;
-  let tagAdded = false;
+  let tagState = "idle";
+  let pageViewQueued = false;
 
-  function startAnalytics() {
-    if (tagAdded) return;
-    tagAdded = true;
-
+  function gtag() {
     window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    gtag("consent", "default", {
-      analytics_storage: "granted",
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied"
-    });
-    gtag("js", new Date());
+    window.dataLayer.push(arguments);
+  }
+
+  function sendPageView() {
+    if (!allowed || pageViewQueued) return;
+    pageViewQueued = true;
+    const pageLocation = location.origin + location.pathname;
     gtag("config", measurementId, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      page_location: location.origin + location.pathname,
+      page_location: pageLocation,
       page_referrer: "",
       send_page_view: false
     });
+    gtag("event", "page_view", {
+      send_to: measurementId,
+      page_location: pageLocation,
+      page_referrer: ""
+    });
+  }
 
+  function startAnalytics() {
+    if (tagState === "loaded") {
+      sendPageView();
+      status.textContent = "此瀏覽器已載入 Google Analytics。";
+      return;
+    }
+    status.textContent = "正在載入 Google Analytics…";
+    if (tagState === "loading") return;
+    if (tagState === "idle") {
+      gtag("consent", "default", {
+        analytics_storage: "granted",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied"
+      });
+      gtag("js", new Date());
+    }
+    tagState = "loading";
     const tag = document.createElement("script");
     tag.async = true;
     tag.referrerPolicy = "no-referrer";
     tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
     tag.addEventListener("load", () => {
-      if (!allowed) return;
-      gtag("event", "page_view", { send_to: measurementId });
+      tagState = "loaded";
+      if (allowed) startAnalytics();
     });
     tag.addEventListener("error", () => {
-      if (allowed) status.textContent = "已允許分析功能，但無法載入 Google Analytics。";
+      tag.remove();
+      tagState = "failed";
+      if (allowed) status.textContent = "無法載入 Google Analytics。請檢查網絡或內容封鎖設定，再關閉並重新允許分析功能。";
     });
     document.head.append(tag);
   }
@@ -49,8 +72,8 @@
   function applyPreference() {
     window[disableKey] = !allowed;
     toggle.textContent = allowed ? "關閉 Google Analytics" : "允許 Google Analytics";
-    status.textContent = allowed ? "此瀏覽器已啟用分析功能。" : "分析功能已關閉。";
     if (allowed) startAnalytics();
+    else status.textContent = "分析功能已關閉。";
   }
 
   settings.classList.remove("hidden");
