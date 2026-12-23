@@ -11,15 +11,24 @@ function load(file) {
 load("primary6-model.js");
 for (let i = 1; i <= 5; i++) load(`primary6-words-${i}.js`);
 const model = vm.runInContext("Primary6", context);
-const packs = vm.runInContext("[...PRIMARY6_PACKS_1, ...PRIMARY6_PACKS_2, ...PRIMARY6_PACKS_3, ...PRIMARY6_PACKS_4, ...PRIMARY6_PACKS_5]", context);
+const sourcePacks = vm.runInContext(
+  "[...PRIMARY6_PACKS_1, ...PRIMARY6_PACKS_2, ...PRIMARY6_PACKS_3, ...PRIMARY6_PACKS_4, ...PRIMARY6_PACKS_5]",
+  context
+);
+const packs = sourcePacks.flatMap((pack) =>
+  Array.from({ length: Math.ceil(pack.words.length / 25) }, (_, part) => ({
+    title: pack.title,
+    words: pack.words.slice(part * 25, (part + 1) * 25)
+  }))
+);
 const learner = () => ({ words: {}, packs: [], attempts: [] });
 
-test("each of the 15 packs contains 100 distinct, fully written cards", () => {
-  assert.equal(packs.length, 15);
+test("each of the 60 sets contains 25 distinct, fully written cards", () => {
+  assert.equal(packs.length, 60);
   const seen = new Set();
   for (const { title, words } of packs) {
     assert.match(title, /[\u3400-\u9fff]/);
-    assert.equal(words.length, 100, title);
+    assert.equal(words.length, 25, title);
     for (const card of words) {
       assert.equal(card.length, 4);
       const [word, definition, gloss, sentence] = card;
@@ -75,10 +84,10 @@ test("each quiz covers the full pack and both exact 90% thresholds gate progress
   function finish(direction, correct) {
     const data = profile.packs[0] ??= { drafts: {} };
     const attempt = data.drafts[direction] = model.start(packs[0].words, direction);
-    const expected = direction === "forward" ? 200 : 100;
+    const expected = direction === "forward" ? 50 : 25;
     assert.equal(attempt.order.length, expected);
-    for (let start = 0; start < expected; start += 100) {
-      assert.equal(new Set(attempt.order.slice(start, start + 100)).size, 100);
+    for (let start = 0; start < expected; start += 25) {
+      assert.equal(new Set(attempt.order.slice(start, start + 25)).size, 25);
     }
     for (let i = 0; i < expected - 1; i++) {
       assert.equal(model.grade(profile, 0, direction, i < correct, 42), null);
@@ -86,12 +95,12 @@ test("each quiz covers the full pack and both exact 90% thresholds gate progress
     assert.equal(model.grade(profile, 0, direction, expected - 1 < correct, 42).score, correct);
     assert.equal(data.drafts[direction], undefined);
   }
-  finish("forward", 179);
-  finish("reverse", 90);
+  finish("forward", 44);
+  finish("reverse", 22);
   assert.equal(model.unlocked(profile, packs), 0);
-  finish("forward", 180);
+  finish("forward", 45);
+  assert.equal(model.unlocked(profile, packs), 0);
+  finish("reverse", 23);
   assert.equal(model.unlocked(profile, packs), 1);
-  finish("reverse", 89);
-  assert.equal(model.unlocked(profile, packs), 1);
-  assert.equal(profile.attempts[0].score, 89);
+  assert.equal(profile.attempts[0].score, 23);
 });

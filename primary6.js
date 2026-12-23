@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const ui = Object.fromEntries([...document.querySelectorAll("#primary6 [id]")].map((el) => [el.id.slice(2), el]));
-  const key = "flashcardapp-primary6-v1";
+  const key = "flashcardapp-primary6-v2";
   const directions = { forward: "詞義及用法", reverse: "看定義拼字" };
   const error = (text) => { ui.Error.textContent = text; };
   if ([typeof PRIMARY6_PACKS_1, typeof PRIMARY6_PACKS_2, typeof PRIMARY6_PACKS_3, typeof PRIMARY6_PACKS_4,
@@ -10,7 +10,15 @@
     ui.ProfileForm.hidden = true;
     return;
   }
-  const packs = [...PRIMARY6_PACKS_1, ...PRIMARY6_PACKS_2, ...PRIMARY6_PACKS_3, ...PRIMARY6_PACKS_4, ...PRIMARY6_PACKS_5];
+  const sourcePacks = [...PRIMARY6_PACKS_1, ...PRIMARY6_PACKS_2, ...PRIMARY6_PACKS_3, ...PRIMARY6_PACKS_4, ...PRIMARY6_PACKS_5];
+  const SET_SIZE = 25;
+  const packs = sourcePacks.flatMap((pack) => {
+    const setCount = Math.ceil(pack.words.length / SET_SIZE);
+    return Array.from({ length: setCount }, (_, part) => ({
+      title: `${pack.title}（第 ${part + 1}／${setCount} 組）`,
+      words: pack.words.slice(part * SET_SIZE, (part + 1) * SET_SIZE)
+    }));
+  });
   const allWords = packs.flatMap(({ words }) => words);
   const model = Primary6;
   const packTitle = (index) => `第 ${index + 1} 組：${packs[index].title}`;
@@ -18,7 +26,36 @@
 
   try {
     saved = localStorage.getItem(key);
-    state = saved === null ? { active: null, profiles: [] } : JSON.parse(saved);
+    if (saved === null) {
+      const oldSaved = localStorage.getItem("flashcardapp-primary6-v1");
+      if (oldSaved !== null) {
+        const oldState = JSON.parse(oldSaved);
+        if (Array.isArray(oldState?.profiles)) {
+          state = {
+            active: Number.isInteger(oldState.active) ? oldState.active : null,
+            profiles: oldState.profiles
+              .filter((profile) => profile && typeof profile.name === "string")
+              .map((profile) => ({
+                name: profile.name,
+                words: profile.words && typeof profile.words === "object" ? profile.words : {},
+                packs: [],
+                attempts: []
+              }))
+          };
+          if (state.active !== null && !state.profiles[state.active]) state.active = null;
+          saved = JSON.stringify(state);
+          localStorage.setItem(key, saved);
+        } else {
+          state = { active: null, profiles: [] };
+          saved = JSON.stringify(state);
+        }
+      } else {
+        state = { active: null, profiles: [] };
+        saved = JSON.stringify(state);
+      }
+    } else {
+      state = JSON.parse(saved);
+    }
     if (!Array.isArray(state?.profiles) ||
         (state.active !== null && (!Number.isInteger(state.active) || !state.profiles[state.active])) ||
         !state.profiles.every((p) => p && typeof p.name === "string" && Array.isArray(p.packs) &&
