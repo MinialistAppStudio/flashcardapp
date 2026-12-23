@@ -253,6 +253,7 @@
     openActivity();
     ui.ActivityTitle.textContent = title;
     ui.ActivityProgress.textContent = `${position} / ${total}`;
+    ui.ReadWord.hidden = true;
     ui.Feedback.textContent = "";
     ui.Answer.replaceChildren();
     ui.Prompt.replaceChildren();
@@ -283,6 +284,7 @@
     showActivity(reviewing ? "每日複習：先回想單字" : packTitle(selected), index + 1, cards.length);
     ui.Prompt.textContent = reviewing ? definition : word;
     revealWord(cards[index]);
+    ui.ReadWord.hidden = false;
     allowFlip(true);
     ui.Previous.hidden = reviewing || index === 0;
     ui.Next.hidden = reviewing || index === cards.length - 1;
@@ -305,6 +307,10 @@
   ui.Previous.addEventListener("click", () => {
     activity.index--;
     renderCard();
+  });
+  ui.ReadWord.addEventListener("click", () => {
+    if (activity?.mode !== "study" && activity?.mode !== "review") return;
+    window.readEnglishWord(activity.cards[activity.index][0]);
   });
   function flip() {
     if (!activity?.canFlip) return;

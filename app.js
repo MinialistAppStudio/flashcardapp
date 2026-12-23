@@ -213,6 +213,7 @@
     speaker.resume();
     setTimeout(() => speaker.speak(utterance), 80);
   }
+  window.readEnglishWord = speak;
   $("#card").addEventListener("click", () => $("#card").classList.toggle("flipped"));
   $("#rateBtns").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) rate(+b.dataset.rate); });
   $("#speakBtn").addEventListener("click", () => current && speak(current.word));

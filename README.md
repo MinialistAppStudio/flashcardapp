@@ -24,7 +24,7 @@ No login, external images, or build tools needed. Analytics is off by default.
 ## Primary 6 vocabulary builder
 Choose **小六詞彙** and enter a nickname, not a real name. The 60 sets of 25 original cards are intended to extend an existing English vocabulary of roughly 1,500 words.
 
-Study cards, quiz questions and daily reviews open in a pop-up flip card: tap the card or **🔄 翻轉字卡** to turn it over. Quiz cards flip automatically after each answer.
+Study cards, quiz questions and daily reviews open in a pop-up flip card: tap the card or **🔄 翻轉字卡** to turn it over. Select **🔊 讀出單字** on a study or review card to hear the English word; quiz questions do not show this control.
 
 Each set tests English meanings and sentence usage in one quiz (50 questions), and spelling from English definitions in the other (25 questions). Both best scores must reach 90% to pass and unlock the next set immediately. The app saves each answer so learners can pause and resume. **查看成績與合格紀錄** shows the best scores and the latest 30 completed attempts. Passes are suitable for informal rewards, not tamper-proof verification or automatic game access.
 
