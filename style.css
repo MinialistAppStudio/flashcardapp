@@ -104,22 +104,27 @@ h2 { color: #6651aa; }
 .campus-intro { text-align: center; padding: 8px 0 20px; }
 .campus-intro h2 { margin: .25rem 0; font-size: clamp(1.8rem, 4vw, 2.5rem); }
 .campus-intro p:last-child { margin: .5rem 0 0; }
-.campus-map { padding: clamp(16px, 3vw, 28px); border: 5px solid #fff; border-radius: 32px; background: #e7f2dc; box-shadow: var(--shadow); }
-.campus-path { display: flex; justify-content: space-around; align-items: center; padding: .3rem; margin-bottom: 20px; border: 3px dashed #d1bb94; border-radius: 50px; background: #f7e9c9; font-size: 2rem; }
-.campus-schools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.campus-school { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18px; border: 3px solid #fff; border-radius: 24px; color: #493b56; box-shadow: 0 6px 0 #759a7929; }
-.school-english { background: #fff0d6; }
-.school-biology { background: #d7eee0; }
-.school-maths { background: #e8e3f7; }
-.school-art { display: flex; align-items: end; justify-content: center; gap: .35rem; min-height: 100px; font-size: 1.8rem; }
-.school-building { display: grid; place-items: center; width: 90px; height: 90px; border: 3px solid #fff; border-radius: 28px; background: #ffffffa8; font-size: 3.5rem; }
-.campus-school h3 { margin: .9rem 0 .2rem; color: #5c4a99; font-size: 1.3rem; }
+.campus-map { padding: clamp(14px, 3vw, 28px); border: 5px solid #fff; border-radius: 32px; background-color: #dfefcf; background-image: radial-gradient(#a6d39d 1px, transparent 1px); background-size: 18px 18px; box-shadow: var(--shadow); }
+.campus-landmarks { display: flex; justify-content: space-around; align-items: center; gap: .5rem; padding: .5rem; color: #493b56; font-size: clamp(1.2rem, 3vw, 1.7rem); }
+.landmark-trees { white-space: nowrap; }
+.campus-plaza { display: flex; align-items: center; justify-content: center; gap: .25rem; width: 155px; height: 95px; border: 5px solid #f6e8cd; outline: 2px dashed #d4b992; border-radius: 50%; background: #cdebd8; }
+.campus-plaza span { font-size: 2.4rem; }
+.campus-schools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0; padding: 20px 12px; border-block: 4px solid #f6e8cd; background: #f6e8cd99; }
+.campus-school { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px; border: 3px solid #fff; outline: 2px dashed #b7cba8; outline-offset: -8px; border-radius: 28px; color: #493b56; box-shadow: 0 6px 0 #759a7929; }
+.school-english { background: #fff3dc; }
+.school-biology { background: #def2df; }
+.school-maths { background: #eee8f8; }
+.school-art { width: min(100%, 240px); }
+.school-art svg { display: block; width: 100%; height: auto; }
+.campus-school h3 { margin: .15rem 0 .2rem; padding: .35rem .9rem; border: 2px solid #d6c6d9; border-radius: 99px; background: #fffdf6; color: #5c4a99; font-size: 1.2rem; }
 .campus-school p { flex: 1; margin: .5rem 0 1rem; line-height: 1.5; }
 .school-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 .school-actions button { background: #6651aa; }
+.campus-walk { display: flex; justify-content: space-around; align-items: center; padding: .35rem 1rem; border: 3px dashed #d4b992; border-radius: 99px; background: #f6e8cd; font-size: 1.5rem; }
 .campus-future { margin: 20px 0 0; padding: .8rem 1rem; border-radius: 16px; background: #fffdf6; color: #493b56; text-align: center; }
 @media (max-width: 700px) {
   .campus-schools { grid-template-columns: 1fr; }
+  .campus-school { padding: 16px; }
 }
 .welcome { min-height: 205px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 30px; border-radius: 30px; background: linear-gradient(115deg, #e1f7e5, #fff1bd 58%, #ffe1d5); box-shadow: var(--shadow); overflow: hidden; position: relative; }
 .welcome-copy { max-width: 480px; position: relative; z-index: 1; }
