@@ -6,7 +6,7 @@
 <title>Word Pals｜英文單字花園與香港中學文憑試溫習</title>
 <meta name="description" content="以中英雙語字卡學習英文、小六詞彙、香港中四生物及數學。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>">
-<link rel="stylesheet" href="style.css?v=20261222b">
+<link rel="stylesheet" href="style.css?v=20261224a">
 </head>
 <body>
 <header>
@@ -19,7 +19,8 @@
 </header>
 
 <nav>
-  <button data-view="home" class="active">🏡 英文單字花園</button>
+  <button data-view="home" class="active">🏫 學習校園</button>
+  <button data-view="english">🌼 英文單字花園</button>
   <button data-view="primary6">小六詞彙</button>
   <button data-view="dse">中四生物</button>
   <button data-view="maths">中四數學</button>
@@ -31,6 +32,41 @@
 <main>
   <!-- HOME -->
   <section id="home" class="view active">
+    <div class="campus-intro">
+      <p class="eyebrow">WELCOME TO WORD PALS</p>
+      <h2>歡迎來到學習校園</h2>
+      <p>選一座學院，開始今天的學習之旅！</p>
+    </div>
+    <div class="campus-map" aria-label="學習校園地圖">
+      <div class="campus-path" aria-hidden="true"><span>🌳</span><span>⛲</span><span>🌳</span></div>
+      <div class="campus-schools">
+        <article class="campus-school school-english">
+          <div class="school-art" aria-hidden="true"><span>📚</span><span class="school-building">🏫</span><span>🌼</span></div>
+          <h3>英文學院</h3>
+          <p>在單字花園學習，或挑戰小六英文詞彙。</p>
+          <div class="school-actions">
+            <button type="button" data-campus-view="english">英文單字花園</button>
+            <button type="button" data-campus-view="primary6">小六詞彙</button>
+          </div>
+        </article>
+        <article class="campus-school school-biology">
+          <div class="school-art" aria-hidden="true"><span>🌱</span><span class="school-building">🔬</span><span>🦋</span></div>
+          <h3>生物學院</h3>
+          <p>探索中四生物課題，溫習術語和字卡。</p>
+          <div class="school-actions"><button type="button" data-campus-view="dse">進入生物學院</button></div>
+        </article>
+        <article class="campus-school school-maths">
+          <div class="school-art" aria-hidden="true"><span>📐</span><span class="school-building">🧮</span><span>✏️</span></div>
+          <h3>數學學院</h3>
+          <p>學習二次方程，練習中四數學題目。</p>
+          <div class="school-actions"><button type="button" data-campus-view="maths">進入數學學院</button></div>
+        </article>
+      </div>
+      <p class="campus-future">🌱 校園未來可繼續擴展，加入人工智能、財經等學習範疇。</p>
+    </div>
+  </section>
+
+  <section id="english" class="view" aria-label="英文單字花園">
     <div class="welcome">
       <div class="welcome-copy">
         <p class="eyebrow">快樂學習小天地</p>
@@ -325,7 +361,7 @@
 <script src="words.js?v=20261222b"></script>
 <script src="biology.js?v=20261222b"></script>
 <script src="biology-zh.js?v=20261222b"></script>
-<script src="app.js?v=20261223b"></script>
+<script src="app.js?v=20261224a"></script>
 <script src="maths-questions.js?v=20261222b"></script>
 <script src="maths-notation.js?v=20261222b"></script>
 <script src="maths.js?v=20261222b"></script>

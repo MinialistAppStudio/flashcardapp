@@ -85,7 +85,7 @@
 
   // ---------- Navigation ----------
   function show(view) {
-    if (view === "home" || view === "dse" || view === "maths") {
+    if (view === "home" || view === "english" || view === "dse" || view === "maths") {
       const nextMode = view === "dse";
       if (nextMode !== dseMode) clearQuiz();
       dseMode = nextMode;
@@ -96,11 +96,16 @@
     $('nav [data-view="study"]').textContent = dseMode ? "🃏 生物字卡" : "🃏 學習字卡";
     $('nav [data-view="quiz"]').textContent = dseMode ? "🎈 生物小測" : "🎈 單字遊戲";
     $("#startQuiz").textContent = "開始遊戲 🎉";
-    if (view === "home" || view === "dse") renderHome();
+    if (view === "home" || view === "english" || view === "dse") renderHome();
     if (view === "manage") renderManage();
     if (view === "study") startStudy();
   }
   $$("nav button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
+  $$("#home [data-campus-view]").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelector(`nav [data-view="${button.dataset.campusView}"]`).click();
+    });
+  });
 
   function fillDeckSelects() {
     const customAndStarterNames = Object.keys(allDecks());

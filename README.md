@@ -21,6 +21,9 @@ A flash card app with a first-words garden for early readers and a separate Hong
 
 No login, external images, or build tools needed. Analytics is off by default.
 
+## Learning campus
+The home page links to the English word garden, Primary 6 vocabulary, Form 4 Biology and Form 4 Maths. The navigation bar remains available throughout the app. AI and finance are ideas for future expansion, not available courses.
+
 ## Primary 6 vocabulary builder
 Choose **小六詞彙** and enter a nickname, not a real name. The 60 sets of 25 original cards are intended to extend an existing English vocabulary of roughly 1,500 words.
 

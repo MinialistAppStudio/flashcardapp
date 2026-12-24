@@ -101,6 +101,26 @@ nav button { font-weight: 750; padding: 10px 16px; }
 nav button.active { background: #8164ce; box-shadow: 0 4px 0 #6049a7; }
 main { max-width: 1020px; padding: 24px 20px; }
 h2 { color: #6651aa; }
+.campus-intro { text-align: center; padding: 8px 0 20px; }
+.campus-intro h2 { margin: .25rem 0; font-size: clamp(1.8rem, 4vw, 2.5rem); }
+.campus-intro p:last-child { margin: .5rem 0 0; }
+.campus-map { padding: clamp(16px, 3vw, 28px); border: 5px solid #fff; border-radius: 32px; background: #e7f2dc; box-shadow: var(--shadow); }
+.campus-path { display: flex; justify-content: space-around; align-items: center; padding: .3rem; margin-bottom: 20px; border: 3px dashed #d1bb94; border-radius: 50px; background: #f7e9c9; font-size: 2rem; }
+.campus-schools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.campus-school { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18px; border: 3px solid #fff; border-radius: 24px; color: #493b56; box-shadow: 0 6px 0 #759a7929; }
+.school-english { background: #fff0d6; }
+.school-biology { background: #d7eee0; }
+.school-maths { background: #e8e3f7; }
+.school-art { display: flex; align-items: end; justify-content: center; gap: .35rem; min-height: 100px; font-size: 1.8rem; }
+.school-building { display: grid; place-items: center; width: 90px; height: 90px; border: 3px solid #fff; border-radius: 28px; background: #ffffffa8; font-size: 3.5rem; }
+.campus-school h3 { margin: .9rem 0 .2rem; color: #5c4a99; font-size: 1.3rem; }
+.campus-school p { flex: 1; margin: .5rem 0 1rem; line-height: 1.5; }
+.school-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.school-actions button { background: #6651aa; }
+.campus-future { margin: 20px 0 0; padding: .8rem 1rem; border-radius: 16px; background: #fffdf6; color: #493b56; text-align: center; }
+@media (max-width: 700px) {
+  .campus-schools { grid-template-columns: 1fr; }
+}
 .welcome { min-height: 205px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 30px; border-radius: 30px; background: linear-gradient(115deg, #e1f7e5, #fff1bd 58%, #ffe1d5); box-shadow: var(--shadow); overflow: hidden; position: relative; }
 .welcome-copy { max-width: 480px; position: relative; z-index: 1; }
 .welcome-copy h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 3px 0 8px; color: #5c4a99; }
